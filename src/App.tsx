@@ -5,6 +5,7 @@ import RecipeDetail from './pages/RecipeDetail'
 import MySauceDetail from './pages/MySauceDetail'
 import MyList from './pages/MyList'
 import Editor from './pages/Editor'
+import ShareImport from './pages/ShareImport'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="my/new" element={<Editor />} />
         <Route path="my/:id" element={<MySauceDetail />} />
         <Route path="my/:id/edit" element={<Editor />} />
+        <Route path="share" element={<ShareImport />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
