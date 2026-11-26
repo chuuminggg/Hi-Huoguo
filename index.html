@@ -3,14 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Hi! 훠궈 — 훠궈 소스 도감</title>
-    <meta name="description" content="하이디라오·용가훠궈 유명 소스 레시피를 체크리스트로 따라 만들고, 나만의 소스를 저장하세요." />
+    <title>Hi! 훠궈 — 훠궈 소스 레시피 및 가이드 </title>
+    <meta name="description" content="하이디라오/용가훠궈 유명 소스 레시피를 체크리스트로 따라 만들고, 나만의 소스를 저장하세요." />
     <meta name="theme-color" content="#c8211b" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <!-- 폰트 CSS가 CDN에서 늦게 오면 화면 전체가 하얗게 멈추므로 렌더링을 막지 않게 비동기로 붙인다 -->
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
     <style>
@@ -22,7 +21,6 @@
       #boot button{margin-top:8px;border:0;border-radius:999px;background:#c8211b;color:#fff;font-size:15px;font-weight:700;padding:12px 22px;cursor:pointer}
     </style>
     <script>
-      /* 앱(JS)이 못 뜨면 하얀 화면 대신 안내를 보여주고, 예전 캐시(서비스워커) 때문이면 한 번은 스스로 정리 후 다시 연다 */
       (function () {
         var KEY = 'hi-huoguo:boot-retry'
         var failed = false
@@ -35,7 +33,7 @@
         function showError(reason) {
           var el = document.getElementById('boot')
           if (!el) return
-          el.innerHTML = '<p style="font-size:40px">🫕</p><p><b>화면을 불러오지 못했어요</b></p>' +
+          el.innerHTML = '<p style="font-size:40px"></p><p><b>화면을 불러오지 못했어요</b></p>' +
             '<small>네트워크가 불안정하거나 예전 버전이 남아 있을 수 있어요.<br>아래 버튼을 누르면 정리하고 다시 열어요.</small>' +
             '<button type="button" id="boot-retry">다시 불러오기</button>' +
             '<small style="margin-top:8px">계속 안 되면 브라우저를 최신 버전으로 업데이트하거나 Chrome·Safari에서 열어주세요.</small>'
