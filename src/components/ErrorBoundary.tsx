@@ -1,5 +1,10 @@
 import { Component, type ReactNode } from 'react'
 
+const describe = (e: unknown) => {
+  const err = e instanceof Error ? `${e.name}: ${e.message}\n${(e.stack ?? '').split('\n').slice(1, 6).join('\n')}` : String(e)
+  return `${location.pathname}${location.search}\n${navigator.userAgent}\n\n${err}`
+}
+
 /** 렌더링 중 오류가 나도 하얀 화면 대신 안내와 복구 버튼을 보여준다 */
 export default class ErrorBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
   state = { error: null as unknown }
@@ -37,6 +42,12 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
         <a href="/" className="mt-1 text-sm text-muted underline">
           처음 화면으로
         </a>
+        <details className="mt-6 w-full max-w-md text-left text-xs text-muted">
+          <summary className="cursor-pointer text-center">오류 내용 보기 (문의할 때 복사해 주세요)</summary>
+          <pre className="mt-2 overflow-x-auto rounded-xl bg-surface-2 p-3 whitespace-pre-wrap break-all select-all">
+            {describe(this.state.error)}
+          </pre>
+        </details>
       </div>
     )
   }

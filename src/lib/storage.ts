@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { MySauce } from '../types'
+import { sanitizeList, sanitizeSauce } from './sanitize'
 
 const KEY = 'hi-huoguo:my-sauces:v1'
 const listeners = new Set<() => void>()
@@ -10,7 +11,7 @@ function read(): MySauce[] {
   try {
     const raw = localStorage.getItem(KEY)
     const parsed = raw ? JSON.parse(raw) : []
-    cache = Array.isArray(parsed) ? parsed : []
+    cache = sanitizeList(parsed, sanitizeSauce)
   } catch {
     cache = []
   }

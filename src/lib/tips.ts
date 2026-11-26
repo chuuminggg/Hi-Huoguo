@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import { SEED_TIPS } from '../data/tips'
 import type { TipPost } from '../types'
+import { sanitizeList, sanitizeTip } from './sanitize'
 
 /**
  * 꿀팁 게시판 저장소. 지금은 사용자가 쓴 글을 이 기기(localStorage)에만 저장한다.
@@ -16,7 +17,7 @@ function read(): TipPost[] {
   try {
     const raw = localStorage.getItem(KEY)
     const parsed = raw ? JSON.parse(raw) : []
-    cache = Array.isArray(parsed) ? parsed : []
+    cache = sanitizeList(parsed, sanitizeTip)
   } catch {
     cache = []
   }
