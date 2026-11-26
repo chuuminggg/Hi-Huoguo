@@ -1,5 +1,5 @@
 import { INGREDIENT_MAP } from '../data/ingredients'
-import { UNITS, type Brand, type MySauce, type RecipeItem, type SpiceLevel } from '../types'
+import { SOUPS_BY_BRAND, UNITS, type Brand, type BrothSoup, type MySauce, type RecipeItem, type SpiceLevel } from '../types'
 
 interface Packed {
   v: 1
@@ -10,6 +10,8 @@ interface Packed {
   s: SpiceLevel
   a: 0 | 1
   m?: string
+  /** 탕 */
+  p?: string
 }
 
 function toB64Url(s: string) {
@@ -34,6 +36,7 @@ export function encodeSauce(s: MySauce) {
     s: s.spice,
     a: s.spiceAuto ? 1 : 0,
     ...(s.memo ? { m: s.memo } : {}),
+    ...(s.soup ? { p: s.soup } : {}),
   }
   return toB64Url(JSON.stringify(p))
 }
@@ -56,6 +59,7 @@ export function decodeSauce(data: string): SharedSauce | null {
       spice: ([0, 1, 2, 3].includes(p.s) ? p.s : 0) as SpiceLevel,
       spiceAuto: p.a === 1,
       memo: String(p.m ?? '').slice(0, 80),
+      ...(SOUPS_BY_BRAND[brand].includes(p.p as BrothSoup) ? { soup: p.p as BrothSoup } : {}),
     }
   } catch {
     return null

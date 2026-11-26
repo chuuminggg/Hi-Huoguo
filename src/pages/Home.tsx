@@ -6,7 +6,7 @@ import { PRESET_TAGS } from '../data/ingredients'
 import { RECIPES } from '../data/recipes'
 import { matches, myCard, recipeCard } from '../lib/cards'
 import { useMySauces } from '../lib/storage'
-import { SOUPS, type Soup } from '../types'
+import { SOUPS_BY_BRAND, type Brand, type MySauce, type Soup } from '../types'
 
 const CATS = [
   { id: 'all', label: '전체' },
@@ -15,23 +15,27 @@ const CATS = [
   { id: 'my', label: '내 소스' },
 ] as const
 
-/** 레시피가 하나 이상 있는 탕만 칩으로 노출 */
-const SOUP_FILTERS = (['모든 탕', ...SOUPS] as Soup[])
-  .map((id) => ({
-    id,
-    label: id === '모든 탕' ? '만능 (모든 탕)' : id,
-    count: RECIPES.filter((r) => r.soups?.includes(id)).length,
-  }))
-  .filter((s) => s.count > 0)
+const soupCount = (brand: Brand, id: Soup, mine: MySauce[]) =>
+  RECIPES.filter((r) => r.brand === brand && r.soups?.includes(id)).length +
+  mine.filter((s) => s.brand === brand && s.soup === id).length
+
+/** 매장별 탕 칩. 하이디라오는 추천 소스가 아직 없어도 모든 탕을 노출하고, '만능'은 레시피가 있을 때만 */
+function soupFilters(brand: Brand, mine: MySauce[]) {
+  return (['모든 탕', ...SOUPS_BY_BRAND[brand]] as Soup[])
+    .map((id) => ({ id, label: id === '모든 탕' ? '만능 (모든 탕)' : id, count: soupCount(brand, id, mine) }))
+    .filter((s) => s.id !== '모든 탕' || s.count > 0)
+}
 
 export default function Home() {
   const [params, setParams] = useSearchParams()
   const cat = params.get('cat') ?? 'all'
   const q = params.get('q') ?? ''
   const tag = params.get('tag') ?? ''
-  const showSoups = cat === 'all' || cat === 'yongga'
-  const soup = showSoups ? ((params.get('soup') ?? '') as Soup | '') : ''
   const mine = useMySauces()
+  const soupBrand: Brand | null = cat === 'haidilao' || cat === 'yongga' ? cat : null
+  const soupChips = useMemo(() => (soupBrand ? soupFilters(soupBrand, mine) : []), [soupBrand, mine])
+  const rawSoup = (params.get('soup') ?? '') as Soup | ''
+  const soup = soupChips.some((c) => c.id === rawSoup) ? rawSoup : ''
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -51,9 +55,9 @@ export default function Home() {
   )
 
   const cards = useMemo(() => {
-    // 내 소스에는 탕 정보가 없으므로 탕 필터 중에는 유명 소스만 보여준다
-    const my = (soup ? [] : mine)
+    const my = mine
       .filter((s) => cat === 'all' || cat === 'my' || s.brand === cat)
+      .filter((s) => !soup || s.soup === soup)
       .filter((s) => !tag || s.tags.includes(tag))
       .filter((s) => matches(q, s.name, '', s.tags, s.items))
       .map(myCard)
@@ -115,11 +119,11 @@ export default function Home() {
             ))}
           </div>
         </div>
-        {showSoups && (
+        {soupChips.length > 0 && (
           <div className="mt-2 flex items-center gap-2">
             <span className="shrink-0 text-xs font-bold text-muted">🍲 탕별</span>
             <div className="no-scrollbar -mr-4 flex gap-1.5 overflow-x-auto pr-4 md:mr-0 md:pr-0">
-              {SOUP_FILTERS.map((s) => {
+              {soupChips.map((s) => {
                 const on = soup === s.id
                 return (
                   <button
@@ -138,7 +142,7 @@ export default function Home() {
         )}
       </div>
 
-      {soup && (
+      {soup && cat === 'yongga' && (
         <p className="mb-3 text-sm text-muted">
           용가 공식 사이트에서 <b className="text-ink">{soup === '모든 탕' ? '어느 탕에나 무난하다' : `${soup}과 잘 어울린다`}</b>고 추천한 소스예요.
         </p>
@@ -153,9 +157,15 @@ export default function Home() {
       ) : (
         <div className="rounded-3xl border border-dashed border-line px-6 py-14 text-center">
           <p className="text-4xl">🥢</p>
-          <p className="mt-3 font-bold">{cat === 'my' && !q && !tag ? '아직 저장한 소스가 없어요' : '조건에 맞는 소스가 없어요'}</p>
+          <p className="mt-3 font-bold">
+            {cat === 'my' && !q && !tag ? '아직 저장한 소스가 없어요' : soup && !q && !tag ? `${soup} 추천 레시피는 준비 중이에요` : '조건에 맞는 소스가 없어요'}
+          </p>
           <p className="mt-1 text-sm text-muted">
-            {cat === 'my' && !q && !tag ? '소스바 재료를 체크해서 나만의 소스를 만들어보세요.' : '검색어나 해시태그를 바꿔보세요.'}
+            {cat === 'my' && !q && !tag
+              ? '소스바 재료를 체크해서 나만의 소스를 만들어보세요.'
+              : soup && !q && !tag
+                ? '나만의 소스 만들기에서 탕을 골라 직접 레시피를 저장해보세요.'
+                : '검색어나 해시태그를 바꿔보세요.'}
           </p>
           <Link to="/my/new" className="mt-5 inline-block rounded-full bg-chili px-5 py-2.5 text-sm font-bold text-white">
             나만의 소스 만들기

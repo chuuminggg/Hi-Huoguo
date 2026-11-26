@@ -23,8 +23,11 @@ export interface RecipeItem {
 
 export type SpiceLevel = 0 | 1 | 2 | 3
 
-export const SOUPS = ['마라홍탕', '사골탕', '토마토탕', '버섯탕', '스키야키탕', '청고추탕'] as const
-export type Soup = (typeof SOUPS)[number] | '모든 탕'
+export const HAIDILAO_SOUPS = ['청유훠궈', '소기름훠궈', '우유마라', '삼선탕', '삼계탕', '후추탕', '버섯탕', '토마토탕'] as const
+export const YONGGA_SOUPS = ['마라홍탕', '사골탕', '토마토탕', '버섯탕', '청고추탕'] as const
+export const SOUPS_BY_BRAND: Record<Brand, readonly BrothSoup[]> = { haidilao: HAIDILAO_SOUPS, yongga: YONGGA_SOUPS }
+export type BrothSoup = (typeof HAIDILAO_SOUPS)[number] | (typeof YONGGA_SOUPS)[number]
+export type Soup = BrothSoup | '모든 탕'
 
 /** 용가 공식 사이트의 맛 정보 */
 export interface Taste {
@@ -63,6 +66,8 @@ export interface MySauce {
   spiceAuto: boolean
   memo: string
   basedOn?: string
+  /** 소스가 아닌 탕 레시피일 때 고른 탕 */
+  soup?: BrothSoup
   createdAt: number
   updatedAt: number
 }

@@ -8,7 +8,7 @@ import { mySauceEmoji } from '../lib/cards'
 import { formatAmount, formatItem } from '../lib/format'
 import { autoSpice } from '../lib/spice'
 import { getMySauce, newId, saveMySauce } from '../lib/storage'
-import type { Brand, MySauce, RecipeItem, SpiceLevel, Unit } from '../types'
+import { SOUPS_BY_BRAND, type Brand, type BrothSoup, type MySauce, type RecipeItem, type SpiceLevel, type Unit } from '../types'
 import { BackLink } from './RecipeDetail'
 import NotFound from './NotFound'
 
@@ -27,6 +27,7 @@ interface Draft {
   spiceAuto: boolean
   memo: string
   basedOn?: string
+  soup?: BrothSoup
   createdAt?: number
 }
 
@@ -77,10 +78,15 @@ export default function Editor() {
     items: d.items.length === 0 ? '재료를 1가지 이상 담아주세요' : '',
   }
 
+  // 매장을 바꾸면 그 매장에 없는 탕 선택은 해제한다
+  const brandPatch = (b: Brand): Partial<Draft> => ({
+    brand: b,
+    soup: d.soup && SOUPS_BY_BRAND[b].includes(d.soup) ? d.soup : undefined,
+  })
   const chooseBrand = (b: Brand) => {
     if (b === d.brand) return
     if (d.items.length > 0) setPendingBrand(b)
-    else patch({ brand: b })
+    else patch(brandPatch(b))
   }
 
   const toggleItem = (ingId: string) => {
@@ -139,6 +145,7 @@ export default function Editor() {
       spiceAuto: d.spiceAuto,
       memo: d.memo.trim(),
       basedOn: d.basedOn,
+      ...(d.soup ? { soup: d.soup } : {}),
       createdAt: d.createdAt ?? now,
       updatedAt: now,
     }
@@ -187,7 +194,7 @@ export default function Editor() {
                   <button
                     type="button"
                     onClick={() => {
-                      patch({ brand: pendingBrand, items: [] })
+                      patch({ ...brandPatch(pendingBrand), items: [] })
                       setPendingBrand(null)
                     }}
                     className="rounded-full bg-chili px-4 py-1.5 font-bold text-white"
@@ -200,6 +207,29 @@ export default function Editor() {
                 </div>
               </div>
             )}
+          </section>
+
+          <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+            <h2 className="font-bold">
+              탕 선택 <span className="text-sm font-normal text-muted">(소스가 아닌 경우 선택)</span>
+            </h2>
+            <p className="text-sm text-muted">찍어 먹는 소스가 아니라 탕에 넣는 레시피라면 탕을 골라주세요. 다시 누르면 해제돼요.</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {SOUPS_BY_BRAND[d.brand].map((s) => {
+                const on = d.soup === s
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => patch({ soup: on ? undefined : s })}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-broth bg-broth text-white' : 'border-line bg-surface text-ink hover:border-broth/60'}`}
+                  >
+                    🍲 {s}
+                  </button>
+                )
+              })}
+            </div>
           </section>
 
           <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
@@ -273,6 +303,7 @@ export default function Editor() {
                 <SpiceBadge level={spice} />
               </div>
             </div>
+            {d.soup && <p className="mt-3 text-sm font-semibold text-broth">🍲 {d.soup}용 레시피</p>}
             <h2 className="mt-4 text-xs font-bold text-muted">내 소스 그릇</h2>
             {d.items.length ? (
               <ul className="mt-1 space-y-1 text-sm">

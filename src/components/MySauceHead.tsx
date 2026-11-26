@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { RECIPE_MAP } from '../data/recipes'
 import { mySauceEmoji } from '../lib/cards'
 import { autoSpice } from '../lib/spice'
-import type { Brand, RecipeItem, SpiceLevel } from '../types'
+import type { Brand, BrothSoup, RecipeItem, SpiceLevel } from '../types'
 import { BrandBadge, SpiceBadge, Tag, Thumb } from './Bits'
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
   spiceAuto: boolean
   memo: string
   basedOn?: string
+  soup?: BrothSoup
   label: string
   children?: ReactNode
 }
@@ -55,6 +56,15 @@ export default function MySauceHead(s: Props) {
           <dd className="mt-0.5 font-bold">{s.items.length}가지</dd>
         </div>
       </dl>
+
+      {s.soup && (
+        <Link
+          to={`/?cat=${s.brand}&soup=${encodeURIComponent(s.soup)}`}
+          className="mt-4 inline-block rounded-full border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
+        >
+          🍲 {s.soup}용 레시피
+        </Link>
+      )}
 
       {s.tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
