@@ -1,0 +1,126 @@
+import { useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import SauceCard from '../components/SauceCard'
+import { Tag } from '../components/Bits'
+import { PRESET_TAGS } from '../data/ingredients'
+import { RECIPES } from '../data/recipes'
+import { matches, myCard, recipeCard } from '../lib/cards'
+import { useMySauces } from '../lib/storage'
+
+const CATS = [
+  { id: 'all', label: '전체' },
+  { id: 'haidilao', label: '하이디라오' },
+  { id: 'yongga', label: '용가훠궈' },
+  { id: 'my', label: '내 소스' },
+] as const
+
+export default function Home() {
+  const [params, setParams] = useSearchParams()
+  const cat = params.get('cat') ?? 'all'
+  const q = params.get('q') ?? ''
+  const tag = params.get('tag') ?? ''
+  const mine = useMySauces()
+
+  const set = (key: string, value: string) => {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
+
+  const counts = useMemo(
+    () => ({
+      all: RECIPES.length + mine.length,
+      haidilao: RECIPES.filter((r) => r.brand === 'haidilao').length + mine.filter((s) => s.brand === 'haidilao').length,
+      yongga: RECIPES.filter((r) => r.brand === 'yongga').length + mine.filter((s) => s.brand === 'yongga').length,
+      my: mine.length,
+    }),
+    [mine],
+  )
+
+  const cards = useMemo(() => {
+    const my = mine
+      .filter((s) => cat === 'all' || cat === 'my' || s.brand === cat)
+      .filter((s) => !tag || s.tags.includes(tag))
+      .filter((s) => matches(q, s.name, '', s.tags, s.items))
+      .map(myCard)
+    if (cat === 'my') return my
+    const famous = RECIPES.filter((r) => cat === 'all' || r.brand === cat)
+      .filter((r) => !tag || r.tags.includes(tag))
+      .filter((r) => matches(q, r.name, r.by, r.tags, r.items))
+      .map(recipeCard)
+    return [...my, ...famous]
+  }, [mine, cat, q, tag])
+
+  return (
+    <div>
+      <section className="relative overflow-hidden rounded-[2rem] bg-chili px-5 py-7 text-white sm:px-8 sm:py-10">
+        <div aria-hidden className="absolute -right-10 -bottom-16 h-56 w-56 rounded-full bg-white/10 sm:h-72 sm:w-72" />
+        <div aria-hidden className="absolute right-16 -top-10 h-24 w-24 rounded-full bg-white/10" />
+        <p className="text-sm font-semibold text-white/80">하이디라오 · 용가훠궈 소스바 완전정복</p>
+        <h1 className="mt-1 text-2xl leading-tight font-extrabold sm:text-4xl">
+          오늘 찍어 먹을 소스,
+          <br />
+          체크하면서 만들어요
+        </h1>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link to="/my/new" className="rounded-full bg-white px-4 py-2.5 text-sm font-bold text-chili shadow-sm">
+            🥣 나만의 소스 만들기
+          </Link>
+          <span className="rounded-full bg-white/15 px-4 py-2.5 text-sm font-semibold">유명 소스 {RECIPES.length}종</span>
+        </div>
+      </section>
+
+      <div className="sticky top-14 z-20 -mx-4 mt-5 bg-bg/95 px-4 pt-2 pb-3 backdrop-blur">
+        <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-surface-2 p-1" role="tablist">
+          {CATS.map((c) => (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={cat === c.id}
+              onClick={() => set('cat', c.id === 'all' ? '' : c.id)}
+              className={`flex-1 shrink-0 rounded-xl px-3 py-2 text-sm font-bold whitespace-nowrap transition ${cat === c.id ? 'bg-surface text-chili shadow-sm' : 'text-muted'}`}
+            >
+              {c.label} <span className="font-medium opacity-60">{counts[c.id]}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-col gap-2 md:flex-row md:items-center">
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => set('q', e.target.value)}
+            placeholder="소스 이름, 재료, 해시태그 검색"
+            className="w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-chili md:w-72"
+          />
+          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0">
+            {PRESET_TAGS.map((t) => (
+              <Tag key={t} active={tag === t} onClick={() => set('tag', tag === t ? '' : t)}>
+                {t}
+              </Tag>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {cards.length > 0 ? (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {cards.map((c) => (
+            <SauceCard key={c.key} c={c} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-3xl border border-dashed border-line px-6 py-14 text-center">
+          <p className="text-4xl">🥢</p>
+          <p className="mt-3 font-bold">{cat === 'my' && !q && !tag ? '아직 저장한 소스가 없어요' : '조건에 맞는 소스가 없어요'}</p>
+          <p className="mt-1 text-sm text-muted">
+            {cat === 'my' && !q && !tag ? '소스바 재료를 체크해서 나만의 소스를 만들어보세요.' : '검색어나 해시태그를 바꿔보세요.'}
+          </p>
+          <Link to="/my/new" className="mt-5 inline-block rounded-full bg-chili px-5 py-2.5 text-sm font-bold text-white">
+            나만의 소스 만들기
+          </Link>
+        </div>
+      )}
+    </div>
+  )
+}
