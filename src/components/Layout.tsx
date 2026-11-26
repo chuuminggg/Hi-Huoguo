@@ -11,7 +11,11 @@ const NAV = [
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // 중괄호 필수: 최신 Chrome은 scrollTo가 Promise를 돌려주는데, 그대로 반환하면
+  // React가 정리(cleanup) 함수로 알고 호출하다 "is not a function"으로 화면이 죽는다
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <ToastProvider>
