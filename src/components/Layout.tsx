@@ -6,6 +6,7 @@ const NAV = [
   { to: '/', label: '소스 도감', icon: '🍲' },
   { to: '/my/new', label: '만들기', icon: '🥣' },
   { to: '/my', label: '내 소스', icon: '⭐' },
+  { to: '/tips', label: '꿀팁', icon: '🍯' },
 ]
 
 export default function Layout() {
@@ -26,7 +27,7 @@ export default function Layout() {
               <NavLink
                 key={n.to}
                 to={n.to}
-                end
+                end={n.to !== '/tips'}
                 className={({ isActive }) =>
                   `rounded-full px-4 py-2 text-sm font-semibold transition ${isActive ? 'bg-chili text-white' : 'text-muted hover:bg-surface-2 hover:text-ink'}`
                 }
@@ -43,12 +44,12 @@ export default function Layout() {
       </main>
 
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-3">
+        <div className="mx-auto grid max-w-md grid-cols-4">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
-              end
+              end={n.to !== '/tips'}
               className={({ isActive }) =>
                 `flex h-[60px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive ? 'text-chili' : 'text-muted'}`
               }

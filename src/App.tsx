@@ -7,6 +7,9 @@ import MyList from './pages/MyList'
 import Editor from './pages/Editor'
 import ShareImport from './pages/ShareImport'
 import NotFound from './pages/NotFound'
+import TipBoard from './pages/TipBoard'
+import TipDetail from './pages/TipDetail'
+import TipEditor from './pages/TipEditor'
 
 export default function App() {
   return (
@@ -18,6 +21,10 @@ export default function App() {
         <Route path="my/new" element={<Editor />} />
         <Route path="my/:id" element={<MySauceDetail />} />
         <Route path="my/:id/edit" element={<Editor />} />
+        <Route path="tips" element={<TipBoard />} />
+        <Route path="tips/new" element={<TipEditor />} />
+        <Route path="tips/:id" element={<TipDetail />} />
+        <Route path="tips/:id/edit" element={<TipEditor />} />
         <Route path="share" element={<ShareImport />} />
         <Route path="*" element={<NotFound />} />
       </Route>

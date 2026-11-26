@@ -71,3 +71,28 @@ export interface MySauce {
   createdAt: number
   updatedAt: number
 }
+
+/** 꿀팁 게시판 */
+export const TIP_CATEGORIES = {
+  notice: { label: '공지', emoji: '📌' },
+  broth: { label: '탕 조합·셀프 탕', emoji: '🍲' },
+  menu: { label: '응용 메뉴', emoji: '🍜' },
+  order: { label: '주문·할인', emoji: '💸' },
+  free: { label: '자유', emoji: '💬' },
+} as const
+export type TipCategory = keyof typeof TIP_CATEGORIES
+
+export interface TipPost {
+  id: string
+  category: TipCategory
+  /** 없으면 매장 공통 */
+  brand?: Brand
+  title: string
+  /** 간단 서식: "## 소제목", "- 목록", "1. 순서", 빈 줄로 문단 구분 */
+  body: string
+  pinned?: boolean
+  /** 앱에서 기본 제공하는 글 (수정·삭제 불가) */
+  official?: boolean
+  createdAt: number
+  updatedAt: number
+}
