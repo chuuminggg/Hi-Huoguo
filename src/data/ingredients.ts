@@ -19,6 +19,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['h-oyster', '굴소스'],
     ['h-chili', '스위트 칠리소스'],
     ['h-beef', '오향우육(볶음 소고기장)', '스푼', 0.2],
+    ['h-minced', '다진 고기'],
     ['h-bean', '발효콩장'],
     ['h-tofu', '발효두부소스'],
     ['h-chive', '부추꽃장(구채장)'],
@@ -45,6 +46,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['h-cilantro', '고수'],
     ['h-thai', '태국고추', '스푼', 1.5],
     ['h-peanuts', '땅콩(다진 땅콩)'],
+    ['h-soybean', '튀긴 대두'],
   ]),
 
   // 용가훠궈 소스바

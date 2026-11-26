@@ -6,6 +6,7 @@ const pinch = (id: string, amount = 1) => x(id, amount, '꼬집')
 const free = (id: string, note = '취향껏') => x(id, null, '스푼', note)
 
 const SAUCEPICK = { label: '소스픽 (saucepick.com)', url: 'https://saucepick.com/' }
+const RIIZE = (slug: string) => ({ label: '소스픽 · 라이즈 소스', url: `https://saucepick.com/sauce/${slug}/` })
 const YONGGA = (uuid: string) => ({ label: '용가 공식 소스 레시피', url: `https://sauce.yonggakorea.com/recipes/${uuid}` })
 
 export const RECIPES: Recipe[] = [
@@ -106,6 +107,50 @@ export const RECIPES: Recipe[] = [
     flavor: '정통·매콤', spice: 3, tags: ['매콤', '얼얼', '고소'], emoji: '🌶️',
     items: [x('h-peanut', 1), x('h-garlic', 1), pinch('h-scallion', 2), x('h-mala', 1), x('h-onion', 1), x('h-hotpot', 1)],
     source: SAUCEPICK,
+  },
+
+  // 라이즈 멤버 6인 (소스픽 라이즈 소스 모음)
+  {
+    id: 'hdl-riize-sohee', brand: 'haidilao', kind: 'celeb', name: '소희소스', by: '라이즈 소희',
+    flavor: '고소·심플', spice: 1, tags: ['고소', '감칠맛'], emoji: '🫙',
+    items: [x('h-sesameoil', 3), x('h-garlic', 1), x('h-oyster', 1), free('h-scallion', '적당히'), free('h-beef', '조금'), free('h-chili', '조금')],
+    tip: '참기름을 넉넉히 — 고소함이 확 올라와요. 재료 여섯 가지로 라이즈 중 가장 간단한 조합.',
+    source: RIIZE('sohee'),
+  },
+  {
+    id: 'hdl-riize-seongchan', brand: 'haidilao', kind: 'celeb', name: '성찬소스', by: '라이즈 성찬',
+    flavor: '매콤달콤', spice: 1, tags: ['고소', '달콤'], emoji: '🥜',
+    items: [x('h-peanut', 2), x('h-chili', 1), x('h-minced', 2), x('h-garlic', 1), x('h-peanuts', 1), free('h-scallion', '쪽파 많이 + 대파 0.5스푼')],
+    tip: '마라가 매울수록 이 달콤소스가 빛나요.',
+    source: RIIZE('seongchan'),
+  },
+  {
+    id: 'hdl-riize-wonbin', brand: 'haidilao', kind: 'celeb', name: '원빈소스', by: '라이즈 원빈',
+    flavor: '알싸·복합', spice: 2, tags: ['마늘듬뿍', '새콤', '매콤'], emoji: '🧄',
+    items: [x('h-garlic', 2), x('h-sesameoil', 2), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-chilioil', 1), x('h-vinegar', 1), x('h-hotpot', 0.5), free('h-onion', '소량'), free('h-thai', '소량'), free('h-chilipowder', '소량'), free('h-bean', '소량'), free('h-oyster', '소량')],
+    tip: '다진마늘 2스푼과 참기름 2스푼이 뼈대. 이 둘만 정확히 넣으면 나머지는 눈대중으로 넣어도 맛이 잡혀요.',
+    source: RIIZE('wonbin'),
+  },
+  {
+    id: 'hdl-riize-shotaro', brand: 'haidilao', kind: 'celeb', name: '쇼타로소스', by: '라이즈 쇼타로',
+    flavor: '고소·바삭', spice: 1, tags: ['고소'], emoji: '🫘',
+    items: [x('h-peanut', 2), x('h-garlic', 1), x('h-minced', 0.5), free('h-oyster', '소량'), free('h-chilipowder', '소량'), free('h-scallion', '쪽파 듬뿍'), x('h-soybean', 0.5, '스푼', '맨 마지막에 올리기')],
+    tip: '튀긴 대두는 미리 섞지 말고 맨 위에 올려야 눅지 않고 바삭하게 씹혀요.',
+    source: RIIZE('shotaro'),
+  },
+  {
+    id: 'hdl-riize-eunseok', brand: 'haidilao', kind: 'celeb', name: '은석소스', by: '라이즈 은석',
+    flavor: '짭짤·달큰', spice: 0, tags: ['짭짤', '달콤', '순한맛'], emoji: '🍯',
+    items: [x('h-soy', 3), x('h-sugar', 1, '스푼'), x('h-beef', 1), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-garlic', 0.5), free('h-mushroom', '소량'), free('h-onion', '소량'), x('h-sesameoil', 0.5, '스푼', '마지막에 두르기')],
+    tip: '설탕 1스푼이 핵심. 간장에 설탕을 먼저 녹이세요. 고추 계열이 하나도 없어 아이와 함께 먹기 좋아요.',
+    source: RIIZE('eunseok'),
+  },
+  {
+    id: 'hdl-riize-anton', brand: 'haidilao', kind: 'celeb', name: '앤톤소스', by: '라이즈 앤톤',
+    flavor: '개운·상큼', spice: 1, tags: ['새콤', '고수러버'], emoji: '🌿',
+    items: [x('h-vinegar', 2), x('h-peanut', 0.5), x('h-peanuts', 0.5), x('h-garlic', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-minced', 1), x('h-cilantro', 1), x('h-hotpot', 0.5), x('h-chilioil', 0.5)],
+    tip: '고수를 못 먹으면 쪽파를 1스푼 더 넣어 양을 채우세요. 식초 쪽에 가까운 가벼운 소스예요.',
+    source: RIIZE('anton'),
   },
 
   // ───────── 용가훠궈 ─────────
