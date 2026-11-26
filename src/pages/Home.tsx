@@ -6,6 +6,7 @@ import { PRESET_TAGS } from '../data/ingredients'
 import { RECIPES } from '../data/recipes'
 import { matches, myCard, recipeCard } from '../lib/cards'
 import { useMySauces } from '../lib/storage'
+import { SOUPS, type Soup } from '../types'
 
 const CATS = [
   { id: 'all', label: '전체' },
@@ -14,11 +15,22 @@ const CATS = [
   { id: 'my', label: '내 소스' },
 ] as const
 
+/** 레시피가 하나 이상 있는 탕만 칩으로 노출 */
+const SOUP_FILTERS = (['모든 탕', ...SOUPS] as Soup[])
+  .map((id) => ({
+    id,
+    label: id === '모든 탕' ? '만능 (모든 탕)' : id,
+    count: RECIPES.filter((r) => r.soups?.includes(id)).length,
+  }))
+  .filter((s) => s.count > 0)
+
 export default function Home() {
   const [params, setParams] = useSearchParams()
   const cat = params.get('cat') ?? 'all'
   const q = params.get('q') ?? ''
   const tag = params.get('tag') ?? ''
+  const showSoups = cat === 'all' || cat === 'yongga'
+  const soup = showSoups ? ((params.get('soup') ?? '') as Soup | '') : ''
   const mine = useMySauces()
 
   const set = (key: string, value: string) => {
@@ -39,7 +51,8 @@ export default function Home() {
   )
 
   const cards = useMemo(() => {
-    const my = mine
+    // 내 소스에는 탕 정보가 없으므로 탕 필터 중에는 유명 소스만 보여준다
+    const my = (soup ? [] : mine)
       .filter((s) => cat === 'all' || cat === 'my' || s.brand === cat)
       .filter((s) => !tag || s.tags.includes(tag))
       .filter((s) => matches(q, s.name, '', s.tags, s.items))
@@ -47,10 +60,11 @@ export default function Home() {
     if (cat === 'my') return my
     const famous = RECIPES.filter((r) => cat === 'all' || r.brand === cat)
       .filter((r) => !tag || r.tags.includes(tag))
+      .filter((r) => !soup || r.soups?.includes(soup))
       .filter((r) => matches(q, r.name, r.by, r.tags, r.items))
       .map(recipeCard)
     return [...my, ...famous]
-  }, [mine, cat, q, tag])
+  }, [mine, cat, q, tag, soup])
 
   return (
     <div>
@@ -101,7 +115,34 @@ export default function Home() {
             ))}
           </div>
         </div>
+        {showSoups && (
+          <div className="mt-2 flex items-center gap-2">
+            <span className="shrink-0 text-xs font-bold text-muted">🍲 탕별</span>
+            <div className="no-scrollbar -mr-4 flex gap-1.5 overflow-x-auto pr-4 md:mr-0 md:pr-0">
+              {SOUP_FILTERS.map((s) => {
+                const on = soup === s.id
+                return (
+                  <button
+                    key={s.id || 'any'}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => set('soup', on ? '' : s.id)}
+                    className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-broth bg-broth text-white' : 'border-line bg-surface text-ink hover:border-broth/60'}`}
+                  >
+                    {s.label} <span className="font-medium opacity-60">{s.count}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
       </div>
+
+      {soup && (
+        <p className="mb-3 text-sm text-muted">
+          용가 공식 사이트에서 <b className="text-ink">{soup === '모든 탕' ? '어느 탕에나 무난하다' : `${soup}과 잘 어울린다`}</b>고 추천한 소스예요.
+        </p>
+      )}
 
       {cards.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
