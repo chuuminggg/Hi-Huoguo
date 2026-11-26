@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import SearchInput from '../components/SearchInput'
 import { BrandBadge } from '../components/Bits'
 import { tipPreview } from '../components/TipBody'
 import { useTips } from '../lib/tips'
@@ -17,12 +18,9 @@ export default function TipBoard() {
   const [params, setParams] = useSearchParams()
   const cat = (params.get('cat') ?? '') as TipCategory | ''
   const q = params.get('q') ?? ''
-  // 한글 IME 조합이 깨지지 않도록 입력창은 로컬 state로 즉시 반영 (Home과 같은 방식)
-  const [text, setText] = useState(q)
-  const inputRef = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    if (document.activeElement !== inputRef.current) setText(q)
-  }, [q])
+  // 목록은 입력 중인 글자로 바로 거르고, URL(q)은 SearchInput이 조합이 끝난 뒤에만 갱신한다
+  const [live, setLive] = useState(q)
+  const term = useDeferredValue(live)
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -33,12 +31,12 @@ export default function TipBoard() {
 
   const pinned = tips.filter((t) => t.pinned)
   const posts = useMemo(() => {
-    const needle = q.trim().toLowerCase()
+    const needle = term.trim().toLowerCase()
     return tips
       .filter((t) => !t.pinned)
       .filter((t) => !cat || t.category === cat)
       .filter((t) => !needle || `${t.title}\n${t.body}`.toLowerCase().includes(needle))
-  }, [tips, cat, q])
+  }, [tips, cat, term])
   const count = (c: TipCategory) => tips.filter((t) => !t.pinned && t.category === c).length
 
   return (
@@ -87,14 +85,10 @@ export default function TipBoard() {
             </button>
           ))}
         </div>
-        <input
-          type="search"
-          ref={inputRef}
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value)
-            set('q', e.target.value)
-          }}
+        <SearchInput
+          value={q}
+          onLive={setLive}
+          onCommit={(v) => set('q', v)}
           placeholder="제목, 내용 검색"
           className="mt-2 w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-chili md:w-72"
         />
@@ -111,7 +105,7 @@ export default function TipBoard() {
       ) : (
         <div className="py-16 text-center">
           <p className="text-4xl">🫙</p>
-          <p className="mt-3 font-bold">{q ? '검색 결과가 없어요' : '아직 글이 없어요'}</p>
+          <p className="mt-3 font-bold">{term ? '검색 결과가 없어요' : '아직 글이 없어요'}</p>
           <Link to="/tips/new" className="mt-4 inline-block text-sm font-bold text-chili">
             첫 꿀팁 남기기 →
           </Link>

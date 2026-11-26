@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import SearchInput from '../components/SearchInput'
 import SauceCard from '../components/SauceCard'
 import { Tag } from '../components/Bits'
 import { PRESET_TAGS } from '../data/ingredients'
@@ -36,14 +37,9 @@ export default function Home() {
   const soupChips = useMemo(() => (soupBrand ? soupFilters(soupBrand, mine) : []), [soupBrand, mine])
   const rawSoup = (params.get('soup') ?? '') as Soup | ''
   const soup = soupChips.some((c) => c.id === rawSoup) ? rawSoup : ''
-  // 검색창은 로컬 state로 즉시 반영한다. URL(q)에 직접 묶으면 라우터 업데이트가
-  // 트랜지션으로 늦게 도착해 한글 IME 조합이 깨진다 (예: "쯔"가 "ㅉ쯔쯩야양").
-  const [text, setText] = useState(q)
-  const inputRef = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    // 뒤로가기 등으로 URL이 바뀐 경우에만 입력창을 맞춘다 (타이핑 중엔 건드리지 않음)
-    if (document.activeElement !== inputRef.current) setText(q)
-  }, [q])
+  // 목록은 입력 중인 글자로 바로 거르고, URL(q)은 SearchInput이 조합이 끝난 뒤에만 갱신한다
+  const [live, setLive] = useState(q)
+  const term = useDeferredValue(live)
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -67,16 +63,16 @@ export default function Home() {
       .filter((s) => cat === 'all' || cat === 'my' || s.brand === cat)
       .filter((s) => !soup || s.soup === soup)
       .filter((s) => !tag || s.tags.includes(tag))
-      .filter((s) => matches(q, s.name, '', s.tags, s.items))
+      .filter((s) => matches(term, s.name, '', s.tags, s.items))
       .map(myCard)
     if (cat === 'my') return my
     const famous = RECIPES.filter((r) => cat === 'all' || r.brand === cat)
       .filter((r) => !tag || r.tags.includes(tag))
       .filter((r) => !soup || r.soups?.includes(soup))
-      .filter((r) => matches(q, r.name, r.by, r.tags, r.items))
+      .filter((r) => matches(term, r.name, r.by, r.tags, r.items))
       .map(recipeCard)
     return [...my, ...famous]
-  }, [mine, cat, q, tag, soup])
+  }, [mine, cat, term, tag, soup])
 
   return (
     <div>
@@ -112,14 +108,10 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-2 flex flex-col gap-2 md:flex-row md:items-center">
-          <input
-            type="search"
-            ref={inputRef}
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value)
-              set('q', e.target.value)
-            }}
+          <SearchInput
+            value={q}
+            onLive={setLive}
+            onCommit={(v) => set('q', v)}
             placeholder="소스 이름, 재료, 해시태그 검색"
             className="w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-chili md:w-72"
           />
@@ -170,12 +162,12 @@ export default function Home() {
         <div className="rounded-3xl border border-dashed border-line px-6 py-14 text-center">
           <p className="text-4xl">🥢</p>
           <p className="mt-3 font-bold">
-            {cat === 'my' && !q && !tag ? '아직 저장한 소스가 없어요' : soup && !q && !tag ? `${soup} 추천 레시피는 준비 중이에요` : '조건에 맞는 소스가 없어요'}
+            {cat === 'my' && !term && !tag ? '아직 저장한 소스가 없어요' : soup && !term && !tag ? `${soup} 추천 레시피는 준비 중이에요` : '조건에 맞는 소스가 없어요'}
           </p>
           <p className="mt-1 text-sm text-muted">
-            {cat === 'my' && !q && !tag
+            {cat === 'my' && !term && !tag
               ? '소스바 재료를 체크해서 나만의 소스를 만들어보세요.'
-              : soup && !q && !tag
+              : soup && !term && !tag
                 ? '나만의 소스 만들기에서 탕을 골라 직접 레시피를 저장해보세요.'
                 : '검색어나 해시태그를 바꿔보세요.'}
           </p>
