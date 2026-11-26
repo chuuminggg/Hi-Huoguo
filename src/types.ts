@@ -23,6 +23,18 @@ export interface RecipeItem {
 
 export type SpiceLevel = 0 | 1 | 2 | 3
 
+export const SOUPS = ['마라홍탕', '사골탕', '토마토탕', '버섯탕', '스키야키탕', '청고추탕'] as const
+export type Soup = (typeof SOUPS)[number] | '모든 탕'
+
+/** 용가 공식 사이트의 맛 정보 */
+export interface Taste {
+  numbing?: string
+  sweetSalty?: string
+  aroma?: string
+  texture?: string
+  cilantro?: boolean
+}
+
 export interface Recipe {
   id: string
   brand: Brand
@@ -34,7 +46,9 @@ export interface Recipe {
   tags: string[]
   emoji: string
   items: RecipeItem[]
-  soups?: string[]
+  /** 어울리는 탕. '모든 탕'은 어느 탕에나 무난하다는 뜻 */
+  soups?: Soup[]
+  taste?: Taste
   tip?: string
   source: { label: string; url?: string }
 }
