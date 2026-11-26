@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fff8f1;
+  --surface: #ffffff;
+  --surface-2: #fbefe4;
+  --ink: #2a1712;
+  --muted: #8a6f63;
+  --line: #f0dccd;
+  --chili: #c8211b;
+  --chili-soft: #fde3dc;
+  --broth: #c56a00;
+  --broth-soft: #fdebcf;
+  --ok: #2f8a4c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #160e0c;
+    --surface: #221613;
+    --surface-2: #2d1d19;
+    --ink: #f7e9e1;
+    --muted: #b39a8f;
+    --line: #3d2924;
+    --chili: #ff5a44;
+    --chili-soft: #4a1c16;
+    --broth: #f2a33a;
+    --broth-soft: #43290c;
+    --ok: #5cc27c;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-chili: var(--chili);
+  --color-chili-soft: var(--chili-soft);
+  --color-broth: var(--broth);
+  --color-broth-soft: var(--broth-soft);
+  --color-ok: var(--ok);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
