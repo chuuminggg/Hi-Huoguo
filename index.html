@@ -13,9 +13,72 @@
     <!-- 폰트 CSS가 CDN에서 늦게 오면 화면 전체가 하얗게 멈추므로 렌더링을 막지 않게 비동기로 붙인다 -->
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
+    <style>
+      #boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#fff8f1;color:#2a1a14;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;text-align:center}
+      #boot .spin{width:36px;height:36px;border:4px solid #f3d6cf;border-top-color:#c8211b;border-radius:50%;animation:bootspin .8s linear infinite}
+      @keyframes bootspin{to{transform:rotate(360deg)}}
+      #boot p{margin:0;font-size:15px;line-height:1.5}
+      #boot small{color:#8a7468;font-size:13px}
+      #boot button{margin-top:8px;border:0;border-radius:999px;background:#c8211b;color:#fff;font-size:15px;font-weight:700;padding:12px 22px;cursor:pointer}
+    </style>
+    <script>
+      /* 앱(JS)이 못 뜨면 하얀 화면 대신 안내를 보여주고, 예전 캐시(서비스워커) 때문이면 한 번은 스스로 정리 후 다시 연다 */
+      (function () {
+        var KEY = 'hi-huoguo:boot-retry'
+        var failed = false
+        function reset() {
+          var jobs = []
+          try { if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister() })) })) } catch (e) {}
+          try { if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k) })) })) } catch (e) {}
+          return Promise.all(jobs).catch(function () {})
+        }
+        function showError(reason) {
+          var el = document.getElementById('boot')
+          if (!el) return
+          el.innerHTML = '<p style="font-size:40px">🫕</p><p><b>화면을 불러오지 못했어요</b></p>' +
+            '<small>네트워크가 불안정하거나 예전 버전이 남아 있을 수 있어요.<br>아래 버튼을 누르면 정리하고 다시 열어요.</small>' +
+            '<button type="button" id="boot-retry">다시 불러오기</button>' +
+            '<small style="margin-top:8px">계속 안 되면 브라우저를 최신 버전으로 업데이트하거나 Chrome·Safari에서 열어주세요.</small>'
+          document.getElementById('boot-retry').onclick = function () {
+            this.disabled = true
+            this.textContent = '정리하는 중…'
+            reset().then(function () { location.reload() })
+          }
+          if (window.console) console.error('[boot] 앱 시작 실패:', reason)
+        }
+        function fail(reason) {
+          if (window.__appMounted || failed) return
+          failed = true
+          var tried = false
+          try { tried = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1') } catch (e) { tried = true }
+          if (!tried) reset().then(function () { location.reload() })
+          else showError(reason)
+        }
+        window.__bootFail = fail
+        window.__bootOk = function () {
+          window.__appMounted = true
+          try { sessionStorage.removeItem(KEY) } catch (e) {}
+        }
+        // 스크립트·CSS 파일 로드 실패 (캡처 단계에서만 잡힌다)
+        window.addEventListener('error', function (e) {
+          var t = e.target
+          if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet' && t.href.indexOf(location.origin) === 0))) fail('load ' + (t.src || t.href))
+          else if (!window.__appMounted && e.message) fail(e.message)
+        }, true)
+        window.addEventListener('unhandledrejection', function (e) { if (!window.__appMounted) fail(e.reason) })
+        // 12초가 지나도 앱이 안 떴으면 안내
+        setTimeout(function () { if (!window.__appMounted) fail('timeout') }, 12000)
+      })()
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot">
+        <div class="spin"></div>
+        <p>소스 도감을 여는 중…</p>
+        <noscript><p>이 앱은 JavaScript가 필요해요. 브라우저 설정에서 켜주세요.</p></noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
