@@ -2,6 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import './index.css'
@@ -24,6 +26,9 @@ createRoot(document.getElementById('root')!).render(
         <App />
       </BrowserRouter>
     </ErrorBoundary>
+    {/* Vercel 대시보드의 방문자·페이지뷰(Analytics)와 실사용 성능(Speed Insights). 라우트 이동도 자동 집계된다 */}
+    <Analytics />
+    <SpeedInsights />
   </StrictMode>,
 )
 
