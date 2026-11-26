@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SauceCard from '../components/SauceCard'
 import { Tag } from '../components/Bits'
@@ -36,6 +36,14 @@ export default function Home() {
   const soupChips = useMemo(() => (soupBrand ? soupFilters(soupBrand, mine) : []), [soupBrand, mine])
   const rawSoup = (params.get('soup') ?? '') as Soup | ''
   const soup = soupChips.some((c) => c.id === rawSoup) ? rawSoup : ''
+  // 검색창은 로컬 state로 즉시 반영한다. URL(q)에 직접 묶으면 라우터 업데이트가
+  // 트랜지션으로 늦게 도착해 한글 IME 조합이 깨진다 (예: "쯔"가 "ㅉ쯔쯩야양").
+  const [text, setText] = useState(q)
+  const inputRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    // 뒤로가기 등으로 URL이 바뀐 경우에만 입력창을 맞춘다 (타이핑 중엔 건드리지 않음)
+    if (document.activeElement !== inputRef.current) setText(q)
+  }, [q])
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -106,8 +114,12 @@ export default function Home() {
         <div className="mt-2 flex flex-col gap-2 md:flex-row md:items-center">
           <input
             type="search"
-            value={q}
-            onChange={(e) => set('q', e.target.value)}
+            ref={inputRef}
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value)
+              set('q', e.target.value)
+            }}
             placeholder="소스 이름, 재료, 해시태그 검색"
             className="w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-chili md:w-72"
           />
