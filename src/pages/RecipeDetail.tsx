@@ -4,6 +4,7 @@ import { BrandBadge, SpiceBadge, Tag, Thumb } from '../components/Bits'
 import { useToast } from '../components/Toast'
 import { RECIPE_MAP } from '../data/recipes'
 import { shareLink } from '../lib/share'
+import type { Taste } from '../types'
 import NotFound from './NotFound'
 
 export default function RecipeDetail() {
@@ -60,9 +61,21 @@ export default function RecipeDetail() {
           {r.soups && (
             <div className="mt-4">
               <h2 className="text-xs font-bold text-muted">어울리는 탕</h2>
-              <p className="mt-1 text-sm font-medium">{r.soups.join(' · ')}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {r.soups.map((s) => (
+                  <Link
+                    key={s}
+                    to={`/?cat=${r.brand}&soup=${encodeURIComponent(s)}`}
+                    className="rounded-full border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
+                  >
+                    🍲 {s}
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
+
+          {r.taste && <TasteInfo t={r.taste} />}
 
           {r.tip && <p className="mt-4 rounded-2xl bg-broth-soft px-4 py-3 text-sm leading-relaxed">💡 {r.tip}</p>}
 
@@ -94,6 +107,31 @@ export default function RecipeDetail() {
 
         <Checklist key={r.id} items={r.items} />
       </div>
+    </div>
+  )
+}
+
+function TasteInfo({ t }: { t: Taste }) {
+  const rows: [string, string | undefined][] = [
+    ['얼얼함', t.numbing],
+    ['단짠·감칠', t.sweetSalty],
+    ['풍미', t.aroma],
+    ['식감', t.texture],
+    ['고수', t.cilantro === undefined ? undefined : t.cilantro ? '넣음' : '안 넣음'],
+  ]
+  return (
+    <div className="mt-4">
+      <h2 className="text-xs font-bold text-muted">맛 정보</h2>
+      <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+        {rows
+          .filter(([, v]) => v)
+          .map(([k, v]) => (
+            <div key={k} className="flex gap-1.5">
+              <dt className="shrink-0 text-muted">{k}</dt>
+              <dd className="font-semibold">{v}</dd>
+            </div>
+          ))}
+      </dl>
     </div>
   )
 }
