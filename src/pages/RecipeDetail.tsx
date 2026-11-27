@@ -1,18 +1,59 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Checklist from '../components/Checklist'
 import { BrandBadge, SpiceBadge, Tag, Thumb } from '../components/Bits'
+import Reviews from '../components/Reviews'
 import { useToast } from '../components/Toast'
+import { DETAILS } from '../data/details'
+import { GROUP_MAP, GROUP_OF } from '../data/groups'
 import { RECIPE_MAP } from '../data/recipes'
+import { fetchComments, type CommentsState } from '../lib/comments'
 import { shareLink } from '../lib/share'
-import type { Taste } from '../types'
+import type { Recipe, RecipeDetail as Detail, Taste } from '../types'
+import GroupDetail from './GroupDetail'
 import NotFound from './NotFound'
 
 export default function RecipeDetail() {
   const { id = '' } = useParams()
   const r = RECIPE_MAP.get(id)
+  if (r) return <RecipePage key={r.id} r={r} />
+  const g = GROUP_MAP.get(id)
+  if (g) return <GroupDetail key={g.id} g={g} />
+  return <NotFound />
+}
+
+type TabId = 'recipe' | 'review'
+
+function RecipePage({ r }: { r: Recipe }) {
   const nav = useNavigate()
   const toast = useToast()
-  if (!r) return <NotFound />
+  const [params, setParams] = useSearchParams()
+  const tab: TabId = params.get('tab') === 'review' ? 'review' : 'recipe'
+  const detail = DETAILS[r.id]
+  const group = GROUP_OF.get(r.id)
+  const [comments, setComments] = useState<CommentsState>({ status: 'loading' })
+
+  useEffect(() => {
+    let alive = true
+    fetchComments(r.id).then((s) => {
+      if (alive) setComments(s)
+    })
+    return () => {
+      alive = false
+    }
+  }, [r.id])
+
+  const setTab = (t: TabId) => {
+    const next = new URLSearchParams(params)
+    if (t === 'review') next.set('tab', 'review')
+    else next.delete('tab')
+    setParams(next, { replace: true })
+  }
+  const reviewCount = comments.status === 'ready' ? comments.comments.length : null
+  const tabs: [TabId, string][] = [
+    ['recipe', '레시피'],
+    ['review', reviewCount != null ? `리뷰 ${reviewCount}` : '리뷰'],
+  ]
 
   const onShare = async () => {
     const res = await shareLink(location.href, `${r.name} 레시피 · Hi! 훠궈`)
@@ -22,7 +63,14 @@ export default function RecipeDetail() {
 
   return (
     <div>
-      <BackLink />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <BackLink />
+        {group && (
+          <Link to={`/sauce/${group.id}`} className="text-sm font-bold text-chili hover:underline">
+            {group.emoji} {group.name} 모아보기 →
+          </Link>
+        )}
+      </div>
       <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         <section className="rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
           <div className="flex items-start gap-4">
@@ -60,7 +108,9 @@ export default function RecipeDetail() {
 
           {r.soups && (
             <div className="mt-4">
-              <h2 className="text-xs font-bold text-muted">어울리는 탕</h2>
+              <h2 className="text-xs font-bold text-muted">
+                어울리는 탕 <span className="font-medium">· {r.brand === 'yongga' ? '용가 공식' : 'Hi! 훠궈 추천'}</span>
+              </h2>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {r.soups.map((s) => (
                   <Link
@@ -72,6 +122,7 @@ export default function RecipeDetail() {
                   </Link>
                 ))}
               </div>
+              {r.soupNote && <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.soupNote}</p>}
             </div>
           )}
 
@@ -105,9 +156,115 @@ export default function RecipeDetail() {
           </p>
         </section>
 
-        <Checklist key={r.id} items={r.items} />
+        <div className="grid gap-4">
+          <div className="flex gap-1 rounded-2xl bg-surface-2 p-1" role="tablist">
+            {tabs.map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={tab === k}
+                onClick={() => setTab(k)}
+                className={`flex-1 rounded-xl px-3 py-2 text-sm font-bold transition ${tab === k ? 'bg-surface text-chili shadow-sm' : 'text-muted'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {tab === 'recipe' ? (
+            <>
+              <Checklist items={r.items} />
+              {detail && <DetailSections d={detail} />}
+            </>
+          ) : (
+            <Reviews
+              sauceId={r.id}
+              review={detail?.review}
+              state={comments}
+              onChange={(next) => setComments({ status: 'ready', comments: next })}
+            />
+          )}
+        </div>
       </div>
     </div>
+  )
+}
+
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+      <h2 className="text-lg font-bold">{title}</h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  )
+}
+
+function DetailSections({ d }: { d: Detail }) {
+  return (
+    <>
+      {d.intro && (
+        <section className="space-y-2 rounded-3xl bg-surface-2 p-4 text-sm leading-relaxed sm:p-5">
+          {d.intro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </section>
+      )}
+      {d.steps && (
+        <Card title="만드는 순서">
+          <ol className="grid gap-2.5">
+            {d.steps.map((s, i) => (
+              <li key={i} className="flex gap-3 text-sm leading-relaxed">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-chili text-xs font-bold text-white">{i + 1}</span>
+                <span className="pt-0.5">{s}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      )}
+      {d.notes && (
+        <Card title="재료 하나씩 뜯어보기">
+          <dl className="divide-y divide-line">
+            {d.notes.map((n) => (
+              <div key={n.label} className="py-2.5 first:pt-0 last:pb-0">
+                <dt className="text-sm font-bold">{n.label}</dt>
+                <dd className="mt-0.5 text-sm leading-relaxed text-muted">{n.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      )}
+      {d.fitFor && (
+        <Card title="이런 분께 잘 맞아요">
+          <ul className="grid gap-1.5">
+            {d.fitFor.map((f) => (
+              <li key={f} className="flex gap-2 text-sm">
+                <span className="text-ok">✓</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+      {d.video && (
+        <Card title="이 소스가 나온 영상">
+          {d.video.url ? (
+            <a
+              href={d.video.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-2xl border border-line p-3 transition hover:border-chili/50"
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-chili text-lg text-white">▶</span>
+              <span className="min-w-0 text-sm font-semibold">{d.video.label}</span>
+            </a>
+          ) : (
+            <p className="text-sm font-semibold">{d.video.label}</p>
+          )}
+          <p className="mt-2 text-xs text-muted">영상 속 비율은 방송 당시 기준이라 이 페이지와 조금 다를 수 있어요.</p>
+        </Card>
+      )}
+    </>
   )
 }
 

@@ -26,6 +26,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['h-mushroom', '버섯소스'],
     ['h-hotpot', '청유 훠궈소스', '스푼', 1],
     ['h-mangu', '만구향', '스푼', 1],
+    ['h-meatball', '완자소스'],
   ]),
   ...group('haidilao', '오일·식초류', [
     ['h-chilioil', '고추기름(라유)', '스푼', 1],
@@ -46,6 +47,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['h-onion', '다진 양파'],
     ['h-cilantro', '고수'],
     ['h-thai', '태국고추', '스푼', 1.5],
+    ['h-cheongyang', '청양고추', '스푼', 1.2],
     ['h-peanuts', '땅콩(다진 땅콩)'],
     ['h-soybean', '튀긴 대두'],
   ]),

@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|_vercel/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!assets/|_vercel/|api/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -10,7 +10,7 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {
-      "source": "/((?!assets/).*)",
+      "source": "/((?!assets/|api/).*)",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ]

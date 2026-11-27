@@ -13,6 +13,10 @@ export interface CardModel {
   tags: string[]
   count: number
   badge?: string
+  /** 카드 아래 한 줄 요약 */
+  summary?: string
+  /** '재료 N가지' 대신 보여줄 문구 */
+  countLabel?: string
 }
 
 export default function SauceCard({ c }: { c: CardModel }) {
@@ -29,8 +33,9 @@ export default function SauceCard({ c }: { c: CardModel }) {
         </div>
         <h3 className="mt-1 truncate text-base font-bold group-hover:text-chili">{c.name}</h3>
         <p className="truncate text-xs text-muted">
-          {c.by} · 재료 {c.count}가지
+          {c.by} · {c.countLabel ?? `재료 ${c.count}가지`}
         </p>
+        {c.summary && <p className="mt-1 truncate text-xs font-medium text-ink/80">💡 {c.summary}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-1">
           <SpiceBadge level={c.spice} />
           {c.tags.slice(0, 3).map((t) => (

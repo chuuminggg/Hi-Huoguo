@@ -4,8 +4,9 @@ import SearchInput from '../components/SearchInput'
 import SauceCard from '../components/SauceCard'
 import { Tag } from '../components/Bits'
 import { PRESET_TAGS } from '../data/ingredients'
+import { GROUPS } from '../data/groups'
 import { RECIPES } from '../data/recipes'
-import { matches, myCard, recipeCard } from '../lib/cards'
+import { groupCard, groupMembers, matches, myCard, recipeCard } from '../lib/cards'
 import { useMySauces } from '../lib/storage'
 import { SOUPS_BY_BRAND, type Brand, type MySauce, type Soup } from '../types'
 
@@ -82,7 +83,20 @@ export default function Home() {
       .filter((r) => !soup || r.soups?.includes(soup))
       .filter((r) => matches(term, r.name, r.by, r.tags, r.items))
       .map(recipeCard)
-    return kind ? famous : [...my, ...famous]
+    // 묶음 카드: 셀럽 소스를 보는 중이고 탕 필터가 없을 때, 멤버 중 하나라도 조건에 맞으면 맨 앞에 보여준다
+    const groups =
+      kind === 'official' || soup
+        ? []
+        : GROUPS.filter((g) => cat === 'all' || g.brand === cat)
+            .filter((g) => {
+              const ms = groupMembers(g)
+              return (
+                (!tag || ms.some((r) => r.tags.includes(tag))) &&
+                (matches(term, g.name, g.by, g.tags, []) || ms.some((r) => matches(term, r.name, r.by, r.tags, r.items)))
+              )
+            })
+            .map(groupCard)
+    return kind ? [...groups, ...famous] : [...my, ...groups, ...famous]
   }, [mine, cat, term, tag, soup, kind])
 
   return (
@@ -181,6 +195,11 @@ export default function Home() {
       {soup && cat === 'yongga' && (
         <p className="mb-3 text-sm text-muted">
           용가 공식 사이트에서 <b className="text-ink">{soup === '모든 탕' ? '어느 탕에나 무난하다' : `${soup}과 잘 어울린다`}</b>고 추천한 소스예요.
+        </p>
+      )}
+      {soup && cat === 'haidilao' && (
+        <p className="mb-3 text-sm text-muted">
+          맛 성격을 보고 Hi! 훠궈가 <b className="text-ink">{soup}</b>에 추천하는 소스예요.
         </p>
       )}
 

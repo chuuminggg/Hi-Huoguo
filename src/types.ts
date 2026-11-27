@@ -53,7 +53,40 @@ export interface Recipe {
   soups?: Soup[]
   taste?: Taste
   tip?: string
+  /** 어울리는 탕을 고른 이유 한 줄 */
+  soupNote?: string
   source: { label: string; url?: string }
+}
+
+/** 상세 페이지 설명 (src/data/details.ts) */
+export interface RecipeDetail {
+  /** 카드에 보이는 한 줄 요약 */
+  summary: string
+  intro?: string[]
+  steps?: string[]
+  notes?: { label: string; text: string }[]
+  fitFor?: string[]
+  video?: { label: string; url?: string }
+  /** 리뷰 탭 맨 위에 고정되는 운영자 후기 */
+  review?: { title: string; body: string[]; by: string }
+}
+
+/** 여러 레시피를 묶어 보여주는 페이지 (라이즈 6인, 세훈 2종 등) */
+export interface SauceGroup {
+  id: string
+  brand: Brand
+  name: string
+  by: string
+  emoji: string
+  summary: string
+  tags: string[]
+  intro: string[]
+  members: { id: string; base?: string; feature: string }[]
+  /** 멤버 비교 표를 보여줄지 */
+  compare?: boolean
+  pointsTitle?: string
+  points?: string[]
+  outro?: string
 }
 
 export interface MySauce {
