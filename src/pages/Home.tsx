@@ -16,6 +16,13 @@ const CATS = [
   { id: 'my', label: '내 소스' },
 ] as const
 
+/** 매장 탭 안에서 고르는 소스 구분 */
+const KINDS = [
+  { id: 'official', label: '⭐ 대표소스' },
+  { id: 'celeb', label: '셀럽 소스' },
+] as const
+type KindId = (typeof KINDS)[number]['id']
+
 const soupCount = (brand: Brand, id: Soup, mine: MySauce[]) =>
   RECIPES.filter((r) => r.brand === brand && r.soups?.includes(id)).length +
   mine.filter((s) => s.brand === brand && s.soup === id).length
@@ -37,6 +44,9 @@ export default function Home() {
   const soupChips = useMemo(() => (soupBrand ? soupFilters(soupBrand, mine) : []), [soupBrand, mine])
   const rawSoup = (params.get('soup') ?? '') as Soup | ''
   const soup = soupChips.some((c) => c.id === rawSoup) ? rawSoup : ''
+  const rawKind = params.get('kind') ?? ''
+  const kind: KindId | '' = cat !== 'my' && KINDS.some((k) => k.id === rawKind) ? (rawKind as KindId) : ''
+  const kindCount = (k: KindId) => RECIPES.filter((r) => r.kind === k && (cat === 'all' || r.brand === cat)).length
   // 목록은 입력 중인 글자로 바로 거르고, URL(q)은 SearchInput이 조합이 끝난 뒤에만 갱신한다
   const [live, setLive] = useState(q)
   const term = useDeferredValue(live)
@@ -67,12 +77,13 @@ export default function Home() {
       .map(myCard)
     if (cat === 'my') return my
     const famous = RECIPES.filter((r) => cat === 'all' || r.brand === cat)
+      .filter((r) => !kind || r.kind === kind)
       .filter((r) => !tag || r.tags.includes(tag))
       .filter((r) => !soup || r.soups?.includes(soup))
       .filter((r) => matches(term, r.name, r.by, r.tags, r.items))
       .map(recipeCard)
-    return [...my, ...famous]
-  }, [mine, cat, term, tag, soup])
+    return kind ? famous : [...my, ...famous]
+  }, [mine, cat, term, tag, soup, kind])
 
   return (
     <div>
@@ -123,6 +134,27 @@ export default function Home() {
             ))}
           </div>
         </div>
+        {cat !== 'my' && (
+          <div className="mt-2 flex items-center gap-2">
+            <span className="shrink-0 text-xs font-bold text-muted">🏷 구분</span>
+            <div className="no-scrollbar -mr-4 flex gap-1.5 overflow-x-auto pr-4 md:mr-0 md:pr-0">
+              {KINDS.map((k) => {
+                const on = kind === k.id
+                return (
+                  <button
+                    key={k.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => set('kind', on ? '' : k.id)}
+                    className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-chili bg-chili text-white' : 'border-line bg-surface text-ink hover:border-chili/60'}`}
+                  >
+                    {k.label} <span className="font-medium opacity-60">{kindCount(k.id)}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
         {soupChips.length > 0 && (
           <div className="mt-2 flex items-center gap-2">
             <span className="shrink-0 text-xs font-bold text-muted">🍲 탕별</span>

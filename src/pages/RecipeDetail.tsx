@@ -30,7 +30,7 @@ export default function RecipeDetail() {
             <div className="min-w-0">
               <div className="flex flex-wrap gap-1.5">
                 <BrandBadge brand={r.brand} />
-                <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">{r.kind === 'official' ? '공식 레시피' : '셀럽 레시피'}</span>
+                <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">{r.kind === 'official' ? '대표 소스' : '셀럽 레시피'}</span>
               </div>
               <h1 className="mt-2 text-2xl font-extrabold">{r.name}</h1>
               <p className="text-sm text-muted">

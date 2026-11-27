@@ -20,7 +20,7 @@ export function mySpice(s: MySauce) {
 export function recipeCard(r: Recipe): CardModel {
   return {
     key: r.id, to: `/sauce/${r.id}`, brand: r.brand, name: r.name, by: r.by, emoji: r.emoji,
-    spice: r.spice, tags: r.tags, count: r.items.length, badge: r.kind === 'official' ? '공식' : undefined,
+    spice: r.spice, tags: r.tags, count: r.items.length, badge: r.kind === 'official' ? '대표' : undefined,
   }
 }
 

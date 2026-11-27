@@ -12,6 +12,34 @@ const YONGGA = (uuid: string) => ({ label: '용가 공식 소스 레시피', url
 export const RECIPES: Recipe[] = [
   // ───────── 하이디라오 ─────────
   {
+    id: 'hdl-ksauce', brand: 'haidilao', kind: 'official', name: 'K소스', by: '하이디라오 대표',
+    flavor: '달콤·고소', spice: 1, tags: ['달콤', '고소', '매콤'], emoji: '⭐',
+    items: [x('h-peanut', 1), x('h-chili', 2.5), x('h-scallion', 0.5), x('h-garlic', 0.5), x('h-sugar', 0.5, '스푼'), x('h-chilioil', 0.5), x('h-beef', 0.5, '스푼', '매운 소고기 소스')],
+    tip: '최신 K소스. 스위트칠리소스를 넉넉히 넣어 달콤하게 즐기는 소스예요.',
+    source: { label: '하이디라오 대표 소스' },
+  },
+  {
+    id: 'hdl-majang', brand: 'haidilao', kind: 'official', name: '인기 마장소스', by: '하이디라오 대표',
+    flavor: '고소·꾸덕', spice: 1, tags: ['고소'], emoji: '🥜',
+    items: [x('h-peanut', 2), free('h-bean', '약간'), free('h-sugar', '약간'), x('h-onion', 1), free('h-garlic', '약간'), free('h-thai', '약간')],
+    tip: '입문자 코스. 땅콩참깨소스 베이스라 처음 가도 실패 없는 소스예요.',
+    source: { label: '하이디라오 대표 소스' },
+  },
+  {
+    id: 'hdl-sesameoil', brand: 'haidilao', kind: 'official', name: '참기름 소스', by: '하이디라오 대표',
+    flavor: '고소·향긋', spice: 0, tags: ['고소', '새콤', '마늘듬뿍', '순한맛'], emoji: '🫙',
+    items: [x('h-sesameoil', 2), x('h-scallion', 2), x('h-onion', 2), x('h-garlic', 1), x('h-vinegar', 1), x('h-salt', 1, '스푼'), x('h-sugar', 0.5, '스푼')],
+    tip: '향이 좋고 고소한 소스. 맑은 탕과 특히 잘 어울려요.',
+    source: { label: '하이디라오 대표 소스' },
+  },
+  {
+    id: 'hdl-ajeossi', brand: 'haidilao', kind: 'official', name: '아저씨 소스', by: '하이디라오 대표',
+    flavor: '짭짤·매콤', spice: 3, tags: ['짭짤', '매콤', '감칠맛', '마늘듬뿍'], emoji: '🧔',
+    items: [x('h-garlic', 1), x('h-scallion', 1), x('h-onion', 1), x('h-soy', 2), x('h-chilioil', 2), x('h-thai', 1), x('h-oyster', 1), free('h-sugar', '약간'), free('h-sesame', '약간')],
+    tip: '모든 재료와 잘 어울리는 만능소스.',
+    source: { label: '하이디라오 대표 소스' },
+  },
+  {
     id: 'hdl-geonhee', brand: 'haidilao', kind: 'celeb', name: '건희소스', by: '원어스 건희',
     flavor: '고소·칼칼', spice: 2, tags: ['고소', '매콤', '달콤'], emoji: '🥜',
     items: [x('h-peanut', 1), x('h-chili', 2.5), x('h-garlic', 0.5), x('h-scallion', 0.5), t('h-sesame', 1), t('h-peanuts', 1), t('h-chilipowder', 0.5), t('h-chilioil', 0.5), t('h-sugar', 0.3), t('h-beef', 0.5)],
