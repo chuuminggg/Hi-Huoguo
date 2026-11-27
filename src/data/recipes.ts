@@ -5,8 +5,8 @@ const t = (id: string, amount: number) => x(id, amount, '티스푼')
 const pinch = (id: string, amount = 1) => x(id, amount, '꼬집')
 const free = (id: string, note = '취향껏') => x(id, null, '스푼', note)
 
-const SAUCEPICK = { label: '소스픽 (saucepick.com)', url: 'https://saucepick.com/' }
-const RIIZE = (slug: string) => ({ label: '소스픽 · 라이즈 소스', url: `https://saucepick.com/sauce/${slug}/` })
+const CELEB = { label: '셀럽 공개 레시피' }
+const RIIZE = { label: '라이즈 공개 레시피' }
 const YONGGA = (uuid: string) => ({ label: '용가 공식 소스 레시피', url: `https://sauce.yonggakorea.com/recipes/${uuid}` })
 
 export const RECIPES: Recipe[] = [
@@ -44,14 +44,14 @@ export const RECIPES: Recipe[] = [
     flavor: '고소·칼칼', spice: 2, tags: ['고소', '매콤', '달콤'], emoji: '🥜',
     items: [x('h-peanut', 1), x('h-chili', 2.5), x('h-garlic', 0.5), x('h-scallion', 0.5), t('h-sesame', 1), t('h-peanuts', 1), t('h-chilipowder', 0.5), t('h-chilioil', 0.5), t('h-sugar', 0.3), t('h-beef', 0.5)],
     tip: '칠리소스를 넉넉히 넣는 게 포인트. 땅콩소스를 먼저 담고 나머지를 올린 뒤 30초 이상 섞어주세요.',
-    source: { label: 'KBS 슈퍼맨이 돌아왔다 · 소스픽', url: SAUCEPICK.url },
+    source: { label: 'KBS 슈퍼맨이 돌아왔다' },
   },
   {
     id: 'hdl-geonhee2', brand: 'haidilao', kind: 'celeb', name: '건희소스 2', by: '원어스 건희',
     flavor: '개운·매콤', spice: 2, tags: ['새콤', '매콤', '짭짤'], emoji: '🧅',
     items: [x('h-onion', 3, '국자'), x('h-scallion', 1), free('h-thai'), x('h-soy', 2), x('h-vinegar', 1, '스푼', '0.7~1스푼'), x('h-garlic', 0.5), x('h-oyster', 0.3), x('h-chilioil', 0.3), free('h-sesame')],
     tip: '양파를 듬뿍 넣어 개운하게 먹는 간장 베이스 버전.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-kwakbum', brand: 'haidilao', kind: 'celeb', name: '곽범소스', by: '곽범',
@@ -59,7 +59,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-oyster', 1), x('h-chilioil', 3), x('h-garlic', 1), x('h-scallion', 1), x('h-sesame', 1)],
     tip: '재료 다섯 가지로 끝나는 미니멀 조합. 고추기름 3스푼이 맛의 중심이에요.',
     soups: ['청유훠궈', '소기름훠궈'], soupNote: '고추기름 향이 홍탕 기름과 겹쳐서, 홍탕에 담갔다 뺀 고기에 특히 잘 붙어요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-youngji', brand: 'haidilao', kind: 'celeb', name: '영지소스', by: '이영지',
@@ -67,13 +67,13 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-chili', 1.5), x('h-thai', 2), x('h-chilipowder', 2, '스푼'), x('h-scallion', 1.5), x('h-garlic', 1), x('h-sesameoil', 2, '바퀴'), x('h-soy', 1, '바퀴'), free('h-sesame', '적당히'), free('h-sugar', '적당히'), free('h-peanuts', '적당히')],
     tip: '태국고추와 고춧가루로 매운맛을 확실하게 끌어올린 땅콩 베이스예요.',
     soups: ['토마토탕', '삼선탕'], soupNote: '소스가 충분히 매워서 순한 국물과 짝지으면 맵기 균형이 맞아요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-sundi', brand: 'haidilao', kind: 'celeb', name: '쑨디소스', by: '쑨디',
     flavor: '고소·칼칼', spice: 2, tags: ['고소', '감칠맛'], emoji: '🥜',
     items: [x('h-peanuts', 2), x('h-scallion', 1.5), x('h-beef', 0.5), x('h-hotpot', 0.5), x('h-garlic', 0.5), x('h-chili', 0.5), x('h-oyster', 0.5), x('h-peanut', 0.25)],
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-sundi2', brand: 'haidilao', kind: 'celeb', name: '쑨디소스 2', by: '쑨디',
@@ -88,7 +88,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-soy', 4), x('h-garlic', 3), x('h-scallion', 1), x('h-peanut', 1), x('h-oyster', 1), x('h-mala', 1, '스푼', '선택'), free('h-thai', '선택 · 살짝')],
     tip: '마늘 3스푼이 주인공인 간장 소스. 간장은 4스푼을 넘기지 마세요.',
     soups: ['삼선탕', '후추탕', '청유훠궈'], soupNote: '기본형은 맑은 탕과, 마라시즈닝을 더한 버전은 청유훠궈와 잘 맞아요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-parkeunyoung', brand: 'haidilao', kind: 'celeb', name: '박은영소스', by: '박은영 셰프',
@@ -96,7 +96,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-sesameoil', 4), x('h-vinegar', 1), x('h-garlic', 2), pinch('h-salt')],
     tip: '재료가 단순한 만큼 참기름 맛이 전부예요. 맵지 않아 누구나 편하게 먹어요.',
     soups: ['소기름훠궈', '삼계탕'], soupNote: '흑식초가 소기름 국물의 느끼함을 잡고, 맑은 삼계탕에는 고소함을 더해요.',
-    source: { label: '밥은영 EP.07 · 소스픽', url: SAUCEPICK.url },
+    source: { label: '밥은영 EP.07', url: 'https://youtu.be/cB2bcXNuZ1g' },
   },
   {
     id: 'hdl-renjun', brand: 'haidilao', kind: 'celeb', name: '런쥔소스', by: 'NCT 런쥔',
@@ -104,7 +104,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-scallion', 0.5), x('h-sugar', 0.5, '스푼'), x('h-chive', 0.5), x('h-tofu', 0.5), free('h-cilantro', '선택')],
     tip: '발효두부소스와 구채장이 맛을 결정해요. 둘 다 0.5스푼이면 충분해요.',
     soups: ['삼선탕', '버섯탕'], soupNote: '구채장·부유는 베이징식 맑은 샤브샤브에 곁들이는 재료라 맑은 탕과 궁합이 좋아요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-hanjin', brand: 'haidilao', kind: 'celeb', name: '한진소스', by: 'TWS 한진',
@@ -112,7 +112,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-garlic', 1), x('h-cheongyang', 1), x('h-mala', 1), x('h-sesameoil', 1), x('h-peanut', 1), x('h-oyster', 1), x('h-meatball', 1), x('h-beef', 0.5), free('h-sesame', '조금'), free('h-sugar', '조금'), free('h-sichuan', '조금')],
     tip: '마라가루와 산초유로 얼얼하게, 청양고추로 매운 정도를 조절해요.',
     soups: ['청유훠궈', '토마토탕'], soupNote: '마라를 좋아하면 청유훠궈로 밀어붙이고, 매운 게 부담되면 토마토탕으로 식혀 주세요.',
-    source: { label: 'TWS:CLUB EP.60 · 소스픽', url: SAUCEPICK.url },
+    source: { label: 'TWS:CLUB EP.60', url: 'https://youtu.be/gWojVzMzsoI' },
   },
   {
     id: 'hdl-sehun-majang', brand: 'haidilao', kind: 'celeb', name: '세훈소스 ① 마장', by: '엑소 세훈',
@@ -120,7 +120,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 3), x('h-scallion', 3), x('h-onion', 2), x('h-cilantro', 1), x('h-garlic', 0.5), x('h-chilioil', 1, '국자', '홍탕 고추기름')],
     tip: '홍탕 고추기름 한 국자가 고소한 마장에 매운 향을 얹어 줘요.',
     soups: ['청유훠궈', '토마토탕'], soupNote: '홍탕 고추기름을 떠 넣는 레시피라 청유훠궈가 있어야 제맛이 나요.',
-    source: { label: '밥은영 EP.07 · 소스픽', url: SAUCEPICK.url },
+    source: { label: '밥은영 EP.07', url: 'https://youtu.be/cB2bcXNuZ1g' },
   },
   {
     id: 'hdl-sehun-soy', brand: 'haidilao', kind: 'celeb', name: '세훈소스 ② 간장', by: '엑소 세훈',
@@ -128,14 +128,14 @@ export const RECIPES: Recipe[] = [
     items: [x('h-soy', 3), x('h-scallion', 2), x('h-garlic', 3), x('h-onion', 3), x('h-cilantro', 2), free('h-thai', '살짝'), x('h-chilioil', 1, '스푼', '선택 · 홍탕 국물로 대체 가능')],
     tip: '다진 마늘 3스푼이 핵심. 기름이 거의 없어 끝까지 개운해요.',
     soups: ['청유훠궈', '버섯탕'], soupNote: '기름진 홍탕 고기를 개운하게 끊어 주고, 버섯탕의 담백함과도 잘 맞아요.',
-    source: { label: '밥은영 EP.07 · 소스픽', url: SAUCEPICK.url },
+    source: { label: '밥은영 EP.07', url: 'https://youtu.be/cB2bcXNuZ1g' },
   },
   {
     id: 'hdl-tzuyang', brand: 'haidilao', kind: 'celeb', name: '쯔양소스', by: '쯔양',
     flavor: '감칠·복합', spice: 2, tags: ['감칠맛', '고소', '매콤'], emoji: '🍲',
     items: [x('h-peanut', 2), free('h-scallion'), x('h-oyster', 0.25), x('h-beef', 1), x('h-peanuts', 0.5), x('h-hotpot', 2), x('h-garlic', 0.5), free('h-chilioil', '조금 · 생략 가능'), x('h-mushroom', 0.5), free('h-thai', '조금')],
     tip: '원본 레시피에는 튀긴 대두를 취향껏 올려요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-mark', brand: 'haidilao', kind: 'celeb', name: '마크소스', by: 'NCT 마크',
@@ -143,7 +143,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-garlic', 1.5), x('h-onion', 1.5), x('h-oyster', 1), x('h-thai', 1), x('h-soy', 2), free('h-beef', '조금'), free('h-scallion', '조금'), free('h-peanuts', '조금'), free('h-chilipowder', '조금')],
     tip: '양파와 태국고추가 자꾸 손이 가게 만드는 비결이에요.',
     soups: ['청유훠궈', '토마토탕'], soupNote: '감칠맛이 진해서 매운 홍탕에도 묻히지 않고, 새콤한 토마토탕과도 잘 어울려요.',
-    source: { label: '채널십오야 · 소스픽', url: SAUCEPICK.url },
+    source: { label: '채널십오야 · 나영석의 보글보글' },
   },
   {
     id: 'hdl-yuqi', brand: 'haidilao', kind: 'celeb', name: '우기소스', by: '(여자)아이들 우기',
@@ -151,7 +151,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 1.5), x('h-scallion', 1), x('h-cilantro', 1), x('h-garlic', 1.5), x('h-vinegar', 3), x('h-peanuts', 1)],
     tip: '중국식초 3스푼으로 느끼함을 확 잡는 개운한 소스예요.',
     soups: ['소기름훠궈', '우유마라'], soupNote: '식초가 많아서 기름지거나 진한 국물과 짝지을 때 진가가 나와요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-felix', brand: 'haidilao', kind: 'celeb', name: '필릭스소스', by: '스트레이 키즈 필릭스',
@@ -159,7 +159,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 1), x('h-garlic', 1), pinch('h-scallion', 2), x('h-mala', 1), x('h-onion', 1), x('h-hotpot', 1)],
     tip: '마라시즈닝으로 얼얼한 정통 마라 맛을 살린 조합이에요.',
     soups: ['청유훠궈', '소기름훠궈'], soupNote: '정통 마라 계열 소스라 마라 국물과 맛의 방향이 같아요.',
-    source: SAUCEPICK,
+    source: CELEB,
   },
   {
     id: 'hdl-mala', brand: 'haidilao', kind: 'celeb', name: '마라소스', by: '꿀팁 게시판',
@@ -169,14 +169,14 @@ export const RECIPES: Recipe[] = [
     source: { label: 'Hi! 훠궈 꿀팁 · 1등 소스 레시피' },
   },
 
-  // 라이즈 멤버 6인 (소스픽 라이즈 소스 모음)
+  // 라이즈 멤버 6인
   {
     id: 'hdl-riize-sohee', brand: 'haidilao', kind: 'celeb', name: '소희소스', by: '라이즈 소희',
     flavor: '고소·심플', spice: 1, tags: ['고소', '감칠맛'], emoji: '🫙',
     items: [x('h-sesameoil', 3), x('h-garlic', 1), x('h-oyster', 1), free('h-scallion', '적당히'), free('h-beef', '조금'), free('h-chili', '조금')],
     tip: '참기름을 넉넉히 넣어 고소함을 확 끌어올린 간단한 조합이에요.',
     soups: ['삼선탕', '버섯탕'], soupNote: '참기름 베이스라 맑은 탕에 찍었을 때 고소함이 가장 잘 살아요.',
-    source: RIIZE('sohee'),
+    source: RIIZE,
   },
   {
     id: 'hdl-riize-seongchan', brand: 'haidilao', kind: 'celeb', name: '성찬소스', by: '라이즈 성찬',
@@ -184,7 +184,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-chili', 1), x('h-minced', 2), x('h-garlic', 1), x('h-peanuts', 1), free('h-scallion', '쪽파 많이 + 대파 0.5스푼')],
     tip: '국물이 매울수록 빛나는 달달한 참깨 소스예요.',
     soups: ['청유훠궈', '우유마라'], soupNote: '달콤한 칠리소스가 마라의 매운맛을 부드럽게 받아 줘요.',
-    source: RIIZE('seongchan'),
+    source: RIIZE,
   },
   {
     id: 'hdl-riize-wonbin', brand: 'haidilao', kind: 'celeb', name: '원빈소스', by: '라이즈 원빈',
@@ -192,7 +192,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-garlic', 2), x('h-sesameoil', 2), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-chilioil', 1), x('h-vinegar', 1), x('h-hotpot', 0.5), free('h-onion', '소량'), free('h-thai', '소량'), free('h-chilipowder', '소량'), free('h-bean', '소량'), free('h-oyster', '소량')],
     tip: '다진마늘 2스푼과 참기름 2스푼이 뼈대. 나머지는 눈대중이어도 맛이 잡혀요.',
     soups: ['소기름훠궈', '청유훠궈'], soupNote: '중국식초가 기름진 국물을 끊어 줘서 기름 많은 탕과 잘 맞아요.',
-    source: RIIZE('wonbin'),
+    source: RIIZE,
   },
   {
     id: 'hdl-riize-shotaro', brand: 'haidilao', kind: 'celeb', name: '쇼타로소스', by: '라이즈 쇼타로',
@@ -200,7 +200,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-garlic', 1), x('h-minced', 0.5), free('h-oyster', '소량'), free('h-chilipowder', '소량'), free('h-scallion', '쪽파 듬뿍'), x('h-soybean', 0.5, '스푼', '맨 마지막에 올리기')],
     tip: '튀긴 대두는 맨 마지막에 올려야 바삭하게 씹혀요.',
     soups: ['토마토탕', '버섯탕'], soupNote: '맵지 않은 고소한 소스라 순한 국물과 편하게 어울려요.',
-    source: RIIZE('shotaro'),
+    source: RIIZE,
   },
   {
     id: 'hdl-riize-eunseok', brand: 'haidilao', kind: 'celeb', name: '은석소스', by: '라이즈 은석',
@@ -208,7 +208,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-soy', 3), x('h-sugar', 1, '스푼'), x('h-beef', 1), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-garlic', 0.5), free('h-mushroom', '소량'), free('h-onion', '소량'), x('h-sesameoil', 0.5, '스푼', '마지막에 두르기')],
     tip: '설탕 1스푼이 간장 3스푼의 짠맛을 잡아 주는 유일한 재료예요.',
     soups: ['삼계탕', '버섯탕', '토마토탕'], soupNote: '고추가 하나도 안 들어가서 아이와 함께 순한 탕을 먹을 때 좋아요.',
-    source: RIIZE('eunseok'),
+    source: RIIZE,
   },
   {
     id: 'hdl-riize-anton', brand: 'haidilao', kind: 'celeb', name: '앤톤소스', by: '라이즈 앤톤',
@@ -216,7 +216,7 @@ export const RECIPES: Recipe[] = [
     items: [x('h-vinegar', 2), x('h-peanut', 0.5), x('h-peanuts', 0.5), x('h-garlic', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-minced', 1), x('h-cilantro', 1), x('h-hotpot', 0.5), x('h-chilioil', 0.5)],
     tip: '라이즈 중 유일하게 고수가 들어가요. 못 먹으면 쪽파 1스푼으로 대신하세요.',
     soups: ['소기름훠궈', '청유훠궈'], soupNote: '식초 위주의 가벼운 소스라 기름진 국물을 계속 먹어도 물리지 않아요.',
-    source: RIIZE('anton'),
+    source: RIIZE,
   },
 
   // ───────── 용가훠궈 ─────────
