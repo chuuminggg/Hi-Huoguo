@@ -204,7 +204,7 @@ export const SEED_TIPS: TipPost[] = [
   }),
   seed({
     id: 'tip-strainer',
-    category: 'order',
+    category: 'request',
     title: '모든 탕에 거름망 해 달라고 하기',
     createdAt: at(11, 23, 11),
     body: `주문할 때 탕마다 거름망을 달라고 요청해 보세요.

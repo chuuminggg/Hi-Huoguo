@@ -78,6 +78,7 @@ export const TIP_CATEGORIES = {
   broth: { label: '탕 조합·셀프 탕', emoji: '🍲' },
   menu: { label: '응용 메뉴', emoji: '🍜' },
   order: { label: '주문·할인', emoji: '💸' },
+  request: { label: '직원요청', emoji: '🙋' },
   free: { label: '자유', emoji: '💬' },
 } as const
 export type TipCategory = keyof typeof TIP_CATEGORIES
