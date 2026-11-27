@@ -73,6 +73,13 @@ export const RECIPES: Recipe[] = [
     source: SAUCEPICK,
   },
   {
+    id: 'hdl-sundi2', brand: 'haidilao', kind: 'celeb', name: '쑨디소스 2', by: '쑨디',
+    flavor: '고소·달콤칼칼', spice: 2, tags: ['고소', '달콤', '매콤', '마늘듬뿍'], emoji: '🥜',
+    items: [x('h-peanut', 0.5, '국자'), x('h-chili', 0.5, '국자'), free('h-scallion', '대파 듬뿍'), x('h-garlic', 1.5), t('h-oyster', 1), x('h-beef', 1, '티스푼', '매운 소고기 소스 건더기'), x('h-hotpot', 2, '티스푼', '건더기'), t('h-peanuts', 2), t('h-mangu', 1)],
+    tip: '참깨소스와 칠리소스를 반 국자씩 같은 양으로 넣는 버전. 만구향이 들어가 향이 확 살아나요.',
+    source: { label: 'Hi! 훠궈 꿀팁 · 1등 소스 레시피' },
+  },
+  {
     id: 'hdl-faker', brand: 'haidilao', kind: 'celeb', name: '페이커소스', by: '페이커',
     flavor: '짭짤·마늘', spice: 0, tags: ['짭짤', '마늘듬뿍', '순한맛'], emoji: '🧄',
     items: [x('h-soy', 4), x('h-garlic', 3), x('h-scallion', 1), x('h-peanut', 1), x('h-oyster', 1), x('h-mala', 1, '스푼', '선택'), free('h-thai', '선택 · 살짝')],
@@ -135,6 +142,13 @@ export const RECIPES: Recipe[] = [
     flavor: '정통·매콤', spice: 3, tags: ['매콤', '얼얼', '고소'], emoji: '🌶️',
     items: [x('h-peanut', 1), x('h-garlic', 1), pinch('h-scallion', 2), x('h-mala', 1), x('h-onion', 1), x('h-hotpot', 1)],
     source: SAUCEPICK,
+  },
+  {
+    id: 'hdl-mala', brand: 'haidilao', kind: 'celeb', name: '마라소스', by: '꿀팁 게시판',
+    flavor: '얼얼·고소', spice: 2, tags: ['얼얼', '고소', '매콤', '고수러버'], emoji: '🔥',
+    items: [x('h-peanut', 1, '국자'), x('h-beef', 1, '국자', '매운 소고기 소스'), x('h-garlic', 1), x('h-minced', 1), x('h-scallion', 1), x('h-cilantro', 1, '스푼', '취향따라 조절'), t('h-oyster', 1), x('h-sichuan', null, '스푼', '4방울'), x('h-mala', 0.5, '티스푼')],
+    tip: '산초기름은 딱 4방울. 고수는 취향따라 빼거나 늘리세요.',
+    source: { label: 'Hi! 훠궈 꿀팁 · 1등 소스 레시피' },
   },
 
   // 라이즈 멤버 6인 (소스픽 라이즈 소스 모음)

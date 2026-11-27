@@ -25,6 +25,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['h-chive', '부추꽃장(구채장)'],
     ['h-mushroom', '버섯소스'],
     ['h-hotpot', '청유 훠궈소스', '스푼', 1],
+    ['h-mangu', '만구향', '스푼', 1],
   ]),
   ...group('haidilao', '오일·식초류', [
     ['h-chilioil', '고추기름(라유)', '스푼', 1],
