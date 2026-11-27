@@ -7,7 +7,6 @@ const free = (id: string, note = '취향껏') => x(id, null, '스푼', note)
 
 const CELEB = { label: '셀럽 공개 레시피' }
 const RIIZE = { label: '라이즈 공개 레시피' }
-const YONGGA = (uuid: string) => ({ label: '용가 공식 소스 레시피', url: `https://sauce.yonggakorea.com/recipes/${uuid}` })
 
 export const RECIPES: Recipe[] = [
   // ───────── 하이디라오 ─────────
@@ -226,7 +225,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 2), x('y-scallion', 1), x('y-tofu', 0.5), x('y-thai', 0.5), x('y-chilioil', 1), x('y-cilantro', 1), x('y-garlic', 1), x('y-chive', 0.5), x('y-oyster', 0.5), x('y-peanutpowder', 0.5), x('y-sesame', 0.5)],
     soups: ['모든 탕', '마라홍탕', '사골탕'], tip: '땅콩가루를 더할수록 식감이 좋아져요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: true },
-    source: YONGGA('719aea8e-9d73-46a8-bdb7-dd1ca7d65fee'),
   },
   {
     id: 'yg-garlic', brand: 'yongga', kind: 'official', name: '마늘소스', by: '용가 공식',
@@ -234,7 +232,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesameoil', 2), x('y-garlic', 1), x('y-oyster', 0.5), x('y-peanutpowder', 0.5), x('y-thai', 0.5), x('y-sesame', 0.5), x('y-scallion', 0.5), x('y-cilantro', 0.5), x('y-vinegar', 0.5)],
     soups: ['모든 탕', '마라홍탕', '청고추탕'], tip: '매운 게 부담되면 태국고추를 줄이세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: true },
-    source: YONGGA('c60fdd90-94c5-467c-ba8e-8c678da751f2'),
   },
   {
     id: 'yg-original-dry', brand: 'yongga', kind: 'official', name: '오리지널 건소스', by: '용가 공식',
@@ -242,7 +239,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-chilipowder', 1), x('y-peanutpowder', 1), x('y-sesame', 0.5), x('y-scallion', 0.5)],
     soups: ['모든 탕', '마라홍탕'], tip: '참깨 베이스가 질릴 때, 가루로만 듬뿍 찍어 먹는 건소스.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '감칠맛', aroma: '고소함', texture: '드라이', cilantro: false },
-    source: YONGGA('73665279-d073-4154-9c31-17d7966ee220'),
   },
   {
     id: 'yg-lowcal', brand: 'yongga', kind: 'official', name: '저칼로리 소스', by: '용가 공식',
@@ -250,7 +246,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-balsamic', 2), x('y-thai', 1), x('y-oyster', 0.5), x('y-scallion', 0.5), x('y-cilantro', 0.5)],
     soups: ['모든 탕', '사골탕', '버섯탕'], tip: '매운 게 부담되면 태국고추는 1/4스푼만 넣으세요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '짭짤 감칠 · 새콤', aroma: '알싸·향긋', texture: '부드러움', cilantro: true },
-    source: YONGGA('7db33fd6-933d-42a2-a0cf-28d97a9934d9'),
   },
   {
     id: 'yg-youngji', brand: 'yongga', kind: 'celeb', name: '영지소스', by: '이영지',
@@ -258,7 +253,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 2), x('y-chili', 1.5), x('y-thai', 0.5), x('y-garlic', 1), x('y-scallion', 1.5), x('y-chilipowder', 1.5), x('y-sesameoil', 1), x('y-seasoy', 1), x('y-sugar', 0.5), x('y-peanutpowder', 1), x('y-sesame', 0.5)],
     soups: ['모든 탕'], tip: '매운 게 부담되면 태국고추를 줄이세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: false },
-    source: YONGGA('4922160e-d7c6-446f-a775-8105565dc3d3'),
   },
   {
     id: 'yg-anyujin', brand: 'yongga', kind: 'celeb', name: '안유진소스', by: '아이브 안유진',
@@ -267,7 +261,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '토마토탕'], soupNote: '흑초가 기름진 국물을 끊어 줘서 마라홍탕·토마토탕 모두 개운하게 먹을 수 있어요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤짭짤 감칠', texture: '부드러움', cilantro: false },
     tip: '간장 베이스라 짜지기 쉬워요. 간이 세면 흑초를 0.5스푼 더 넣으세요.',
-    source: YONGGA('7fc5d8e6-a05c-4ffc-8200-10c725d735ef'),
   },
   {
     id: 'yg-geonhee', brand: 'yongga', kind: 'celeb', name: '건희소스', by: '원어스 건희',
@@ -275,7 +268,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 1), x('y-chili', 2.5), x('y-beef', 0.5), x('y-garlic', 0.5), x('y-scallion', 0.5), x('y-chilipowder', 0.5), x('y-sugar', 0.5), x('y-peanutpowder', 1), x('y-sesame', 0.5)],
     soups: ['모든 탕'], tip: '훠궈 입문자에게 추천하는 달콤한 소스.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤', cilantro: false },
-    source: YONGGA('a037bc48-6ef0-4066-bd09-386bd1b249ad'),
   },
   {
     id: 'yg-tzuyang', brand: 'yongga', kind: 'celeb', name: '쯔양소스', by: '쯔양',
@@ -284,7 +276,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕'], soupNote: '맛이 묵직해서 사골탕처럼 담백한 국물과 짝지으면 균형이 맞아요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', texture: '꾸덕함', cilantro: false },
     tip: '짠 재료가 다섯 가지라 처음엔 굴소스를 빼고 만든 뒤 싱거울 때만 넣으세요.',
-    source: YONGGA('2de09e18-7162-4fbc-9aaf-84148d1a6350'),
   },
   {
     id: 'yg-mark', brand: 'yongga', kind: 'celeb', name: '마크소스', by: 'NCT 마크',
@@ -293,7 +284,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '토마토탕'], soupNote: '마늘과 태국고추가 강해서 진한 마라홍탕에도 묻히지 않아요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', cilantro: false },
     tip: '감칠맛 재료가 넷이나 겹쳐요. 짜면 굴소스부터 0.5스푼으로 줄이세요.',
-    source: YONGGA('4af1215c-2a04-498b-be7c-f7649ef0a02e'),
   },
   {
     id: 'yg-youngk', brand: 'yongga', kind: 'celeb', name: '영케이소스', by: '데이식스 영케이',
@@ -301,7 +291,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 1), x('y-peanutpowder', 1), x('y-chilipowder', 0.5), x('y-garlic', 1), x('y-oyster', 0.5), x('y-beef', 1), x('y-douchi', 0.5), x('y-mayu', 0.5)],
     soups: ['모든 탕', '마라홍탕', '사골탕'], tip: '진한 마라향을 원하면 칠리두시소스와 마유를 더하세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', cilantro: false },
-    source: YONGGA('634bebc2-368b-4084-8c37-6ee3c0441f1b'),
   },
   {
     id: 'yg-yeonjun', brand: 'yongga', kind: 'celeb', name: '연준소스', by: 'TXT 연준',
@@ -310,7 +299,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕'], soupNote: '단맛이 있는 감칠 소스라 마라홍탕의 매운맛을 부드럽게 받쳐 줘요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤', aroma: '알싸', cilantro: false },
     tip: '짠 재료 셋이 1스푼씩 들어가요. 균형추인 스위트칠리소스는 꼭 넣으세요.',
-    source: YONGGA('5371ff71-283f-422b-b07b-45d8d603251f'),
   },
   {
     id: 'yg-wonyoung', brand: 'yongga', kind: 'celeb', name: '장원영소스', by: '아이브 장원영',
@@ -319,7 +307,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕'], soupNote: '꾸덕한 땅콩 질감이 마라홍탕의 매운 국물을 감싸 줘요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤 감칠', texture: '꾸덕함', cilantro: true },
     tip: '참깨소스와 땅콩가루를 1:1로 맞추는 게 핵심이에요.',
-    source: YONGGA('2492b11b-3dc2-4109-9b28-983810d87ab7'),
   },
   {
     id: 'yg-felix', brand: 'yongga', kind: 'celeb', name: '필릭스소스', by: '스트레이 키즈 필릭스',
@@ -328,7 +315,6 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '사골탕'], soupNote: '깔끔한 소스라 사골탕의 담백함을 해치지 않고, 마라홍탕과도 무난해요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', cilantro: false },
     tip: '스푼으로 넣는 건 참깨소스와 마늘뿐. 나머지 셋은 꼬집이에요.',
-    source: YONGGA('956712e9-abe1-4fc2-bc80-f7355400bd20'),
   },
   {
     id: 'yg-sohee', brand: 'yongga', kind: 'celeb', name: '소희소스', by: '라이즈 소희',
@@ -336,7 +322,6 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesameoil', 3), x('y-garlic', 1), x('y-oyster', 1), x('y-beef', 0.5), x('y-chili', 0.5, '스푼', '0~0.5스푼 추천'), x('y-scallion', 1)],
     soups: ['사골탕', '버섯탕'], tip: '참기름 베이스라 맑은 탕과 잘 맞아요. 스위트칠리소스는 조금만.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '짭짤 감칠', aroma: '고소함', cilantro: false },
-    source: YONGGA('738f6d9e-61f4-4647-b9b1-8c4c4d9a2c5a'),
   },
 ]
 

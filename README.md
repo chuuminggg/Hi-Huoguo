@@ -20,7 +20,7 @@ npm run icons    # public/logo.svg → PWA 아이콘 재생성
 ## 데이터
 
 - `src/data/ingredients.ts` — 브랜드별 소스바 재료 (그룹, 기본 단위, 맵기 가중치)
-- `src/data/recipes.ts` — 유명 소스 레시피. 출처: 셀럽 공개 레시피, [용가 공식 소스 레시피](https://sauce.yonggakorea.com/)
+- `src/data/recipes.ts` — 유명 소스 레시피. 출처: 셀럽 공개 레시피
 
 하이디라오·용가훠궈와 무관한 개인 프로젝트입니다. 매장·시기에 따라 소스바 재료가 다를 수 있어요.
 

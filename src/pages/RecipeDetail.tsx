@@ -109,7 +109,7 @@ function RecipePage({ r }: { r: Recipe }) {
           {r.soups && (
             <div className="mt-4">
               <h2 className="text-xs font-bold text-muted">
-                어울리는 탕 <span className="font-medium">· {r.brand === 'yongga' ? '용가 공식' : 'Hi! 훠궈 추천'}</span>
+                어울리는 탕{r.brand === 'haidilao' && <span className="font-medium"> · Hi! 훠궈 추천</span>}
               </h2>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {r.soups.map((s) => (
@@ -144,15 +144,20 @@ function RecipePage({ r }: { r: Recipe }) {
           </div>
 
           <p className="mt-4 text-xs text-muted">
-            출처:{' '}
-            {r.source.url ? (
-              <a href={r.source.url} target="_blank" rel="noreferrer" className="underline">
-                {r.source.label}
-              </a>
-            ) : (
-              r.source.label
+            {r.source && (
+              <>
+                출처:{' '}
+                {r.source.url ? (
+                  <a href={r.source.url} target="_blank" rel="noreferrer" className="underline">
+                    {r.source.label}
+                  </a>
+                ) : (
+                  r.source.label
+                )}
+                .{' '}
+              </>
             )}
-            . 매장·시기에 따라 재료가 다를 수 있어요.
+            매장·시기에 따라 재료가 다를 수 있어요.
           </p>
         </section>
 

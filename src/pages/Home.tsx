@@ -194,7 +194,7 @@ export default function Home() {
 
       {soup && cat === 'yongga' && (
         <p className="mb-3 text-sm text-muted">
-          용가 공식 사이트에서 <b className="text-ink">{soup === '모든 탕' ? '어느 탕에나 무난하다' : `${soup}과 잘 어울린다`}</b>고 추천한 소스예요.
+          <b className="text-ink">{soup === '모든 탕' ? '어느 탕에나 무난한' : `${soup}과 잘 어울리는`}</b> 소스예요.
         </p>
       )}
       {soup && cat === 'haidilao' && (
