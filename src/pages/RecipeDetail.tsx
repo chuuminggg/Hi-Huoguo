@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import BranchGuide from '../components/BranchGuide'
 import Checklist from '../components/Checklist'
 import { BrandBadge, SpiceBadge, Tag, Thumb } from '../components/Bits'
 import Reviews from '../components/Reviews'
@@ -179,6 +180,7 @@ function RecipePage({ r }: { r: Recipe }) {
 
           {tab === 'recipe' ? (
             <>
+              {r.brand === 'yongga' && <BranchGuide items={r.items} />}
               <Checklist items={r.items} />
               {detail && <DetailSections d={detail} />}
             </>

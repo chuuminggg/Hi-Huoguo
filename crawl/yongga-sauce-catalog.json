@@ -1,0 +1,1089 @@
+{
+ "categories": [
+  {
+   "id": "sesame-sauce",
+   "name": "용가참깨소스",
+   "nameI18n": {
+    "en": "Yongga Sesame Sauce",
+    "zh": "龍歌芝麻酱",
+    "ja": "ヨンガごまだれ"
+   }
+  },
+  {
+   "id": "minced-onion",
+   "name": "다진파",
+   "nameI18n": {
+    "en": "Chopped Scallion",
+    "zh": "葱花",
+    "ja": "刻みねぎ"
+   }
+  },
+  {
+   "id": "fermented-tofu",
+   "name": "발효두부",
+   "nameI18n": {
+    "en": "Fermented Tofu",
+    "zh": "腐乳",
+    "ja": "腐乳"
+   }
+  },
+  {
+   "id": "thai-pepper",
+   "name": "태국고추",
+   "nameI18n": {
+    "en": "Thai Chili",
+    "zh": "小米辣",
+    "ja": "タイ唐辛子"
+   }
+  },
+  {
+   "id": "cilantro",
+   "name": "고수",
+   "nameI18n": {
+    "en": "Cilantro",
+    "zh": "香菜",
+    "ja": "パクチー"
+   }
+  },
+  {
+   "id": "minced-garlic",
+   "name": "다진마늘",
+   "nameI18n": {
+    "en": "Minced Garlic",
+    "zh": "蒜泥",
+    "ja": "おろしにんにく"
+   }
+  },
+  {
+   "id": "chive-sauce",
+   "name": "부추소스",
+   "nameI18n": {
+    "en": "Chive Sauce",
+    "zh": "韭菜花酱",
+    "ja": "ニラだれ"
+   }
+  },
+  {
+   "id": "oyster-sauce",
+   "name": "굴소스",
+   "nameI18n": {
+    "en": "Oyster Sauce",
+    "zh": "蚝油",
+    "ja": "オイスターソース"
+   }
+  },
+  {
+   "id": "chili-powder",
+   "name": "고춧가루",
+   "nameI18n": {
+    "en": "Chili Flakes",
+    "zh": "辣椒面",
+    "ja": "粉唐辛子"
+   }
+  },
+  {
+   "id": "pickled-pepper",
+   "name": "고추장아찌",
+   "nameI18n": {
+    "en": "Pickled Chili",
+    "zh": "泡椒",
+    "ja": "唐辛子漬け"
+   }
+  },
+  {
+   "id": "chili-oil",
+   "name": "고추기름",
+   "nameI18n": {
+    "en": "Chili Oil",
+    "zh": "红油",
+    "ja": "ラー油"
+   }
+  },
+  {
+   "id": "peanut-powder",
+   "name": "땅콩가루",
+   "nameI18n": {
+    "en": "Crushed Peanuts",
+    "zh": "花生碎",
+    "ja": "砕きピーナッツ"
+   }
+  },
+  {
+   "id": "sesame",
+   "name": "참깨",
+   "nameI18n": {
+    "en": "Sesame Seeds",
+    "zh": "芝麻",
+    "ja": "いりごま"
+   }
+  },
+  {
+   "id": "sesame-oil",
+   "name": "참기름",
+   "nameI18n": {
+    "en": "Sesame Oil",
+    "zh": "香油",
+    "ja": "ごま油"
+   }
+  },
+  {
+   "id": "balsamic",
+   "name": "발사믹식초",
+   "nameI18n": {
+    "en": "Balsamic Vinegar",
+    "zh": "意式黑醋",
+    "ja": "バルサミコ酢"
+   }
+  },
+  {
+   "id": "seafood-soy",
+   "name": "해산물간장",
+   "nameI18n": {
+    "en": "Seafood Soy Sauce",
+    "zh": "海鲜酱油",
+    "ja": "海鮮醤油"
+   }
+  },
+  {
+   "id": "mushroom-sauce",
+   "name": "버섯 볶음장",
+   "nameI18n": {
+    "en": "Mushroom Paste",
+    "zh": "香菇炒酱",
+    "ja": "きのこ味噌"
+   }
+  },
+  {
+   "id": "spicy-meat-sauce",
+   "name": "매콤 소고기 볶음장",
+   "nameI18n": {
+    "en": "Spicy Beef Paste",
+    "zh": "香辣牛肉炒酱",
+    "ja": "辛口牛肉味噌"
+   }
+  },
+  {
+   "id": "kimchi",
+   "name": "배추김치",
+   "nameI18n": {
+    "en": "Kimchi",
+    "zh": "辣白菜",
+    "ja": "キムチ"
+   }
+  },
+  {
+   "id": "chili-doushi-sauce",
+   "name": "칠리두시소스",
+   "nameI18n": {
+    "en": "Chili Douchi Sauce",
+    "zh": "豆豉辣酱",
+    "ja": "豆豉チリソース"
+   }
+  },
+  {
+   "id": "sweet-chili-sauce",
+   "name": "스위트칠리소스",
+   "nameI18n": {
+    "en": "Sweet Chili Sauce",
+    "zh": "甜辣酱",
+    "ja": "スイートチリ"
+   }
+  },
+  {
+   "id": "horse-oil",
+   "name": "마유",
+   "nameI18n": {
+    "en": "Sichuan Pepper Oil",
+    "zh": "花椒油",
+    "ja": "ホアジャオ油"
+   }
+  },
+  {
+   "id": "chinese-vinegar",
+   "name": "중국 흑초",
+   "nameI18n": {
+    "en": "Black Vinegar",
+    "zh": "陈醋",
+    "ja": "黒酢"
+   }
+  },
+  {
+   "id": "white-vinegar",
+   "name": "백식초",
+   "nameI18n": {
+    "en": "White Vinegar",
+    "zh": "白醋",
+    "ja": "穀物酢"
+   }
+  },
+  {
+   "id": "sugar",
+   "name": "설탕",
+   "nameI18n": {
+    "en": "Sugar",
+    "zh": "白糖",
+    "ja": "砂糖"
+   }
+  },
+  {
+   "id": "salt",
+   "name": "소금",
+   "nameI18n": {
+    "en": "Salt",
+    "zh": "盐",
+    "ja": "塩"
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": "케찹",
+   "nameI18n": {
+    "en": "Ketchup",
+    "zh": "番茄酱",
+    "ja": "ケチャップ"
+   }
+  },
+  {
+   "id": "tartar-sauce",
+   "name": "타르타르",
+   "nameI18n": {
+    "en": "Tartar Sauce",
+    "zh": "塔塔酱",
+    "ja": "タルタルソース"
+   }
+  },
+  {
+   "id": "honey-mustard",
+   "name": "허니머스타드",
+   "nameI18n": {
+    "en": "Honey Mustard",
+    "zh": "蜂蜜芥末酱",
+    "ja": "ハニーマスタード"
+   }
+  },
+  {
+   "id": "condensed-milk",
+   "name": "연유",
+   "nameI18n": {
+    "en": "Condensed Milk",
+    "zh": "炼乳",
+    "ja": "練乳"
+   }
+  },
+  {
+   "id": "cat-fcc85aa0",
+   "name": "생와사비",
+   "nameI18n": {
+    "en": "Fresh Wasabi",
+    "zh": "鲜芥末",
+    "ja": "生わさび"
+   }
+  },
+  {
+   "id": "cat-9e4c8410",
+   "name": "데리야끼",
+   "nameI18n": {
+    "en": "Teriyaki Sauce",
+    "zh": "照烧汁",
+    "ja": "照り焼きソース"
+   }
+  },
+  {
+   "id": "cat-ec82c519",
+   "name": "단동 식초",
+   "nameI18n": {
+    "en": "Dandong Vinegar",
+    "zh": "丹东醋",
+    "ja": "丹東酢"
+   }
+  }
+ ],
+ "sauces": [
+  {
+   "id": "sesame-sauce",
+   "name": "참깨소스",
+   "containerType": "dish",
+   "categoryId": "sesame-sauce",
+   "nameI18n": {
+    "en": "Sesame Sauce",
+    "zh": "芝麻酱",
+    "ja": "ごまだれ"
+   }
+  },
+  {
+   "id": "minced-onion",
+   "name": "다진파",
+   "containerType": "dish",
+   "categoryId": "minced-onion",
+   "nameI18n": {
+    "en": "Chopped Scallion",
+    "zh": "葱花",
+    "ja": "刻みねぎ"
+   }
+  },
+  {
+   "id": "fermented-tofu",
+   "name": "발효두부",
+   "containerType": "dish",
+   "categoryId": "fermented-tofu",
+   "nameI18n": {
+    "en": "Fermented Tofu",
+    "zh": "腐乳",
+    "ja": "腐乳"
+   }
+  },
+  {
+   "id": "thai-pepper",
+   "name": "태국고추",
+   "containerType": "dish",
+   "categoryId": "thai-pepper",
+   "nameI18n": {
+    "en": "Thai Chili",
+    "zh": "小米辣",
+    "ja": "タイ唐辛子"
+   }
+  },
+  {
+   "id": "cilantro",
+   "name": "고수",
+   "containerType": "dish",
+   "categoryId": "cilantro",
+   "nameI18n": {
+    "en": "Cilantro",
+    "zh": "香菜",
+    "ja": "パクチー"
+   }
+  },
+  {
+   "id": "minced-garlic",
+   "name": "다진마늘",
+   "containerType": "dish",
+   "categoryId": "minced-garlic",
+   "nameI18n": {
+    "en": "Minced Garlic",
+    "zh": "蒜泥",
+    "ja": "おろしにんにく"
+   }
+  },
+  {
+   "id": "chive-sauce",
+   "name": "부추소스",
+   "containerType": "dish",
+   "categoryId": "chive-sauce",
+   "nameI18n": {
+    "en": "Chive Sauce",
+    "zh": "韭菜花酱",
+    "ja": "ニラだれ"
+   }
+  },
+  {
+   "id": "oyster-sauce",
+   "name": "굴소스",
+   "containerType": "dish",
+   "categoryId": "oyster-sauce",
+   "nameI18n": {
+    "en": "Oyster Sauce",
+    "zh": "蚝油",
+    "ja": "オイスターソース"
+   }
+  },
+  {
+   "id": "chili-powder",
+   "name": "고춧가루",
+   "containerType": "dish",
+   "categoryId": "chili-powder",
+   "nameI18n": {
+    "en": "Chili Flakes",
+    "zh": "辣椒面",
+    "ja": "粉唐辛子"
+   }
+  },
+  {
+   "id": "pickled-pepper",
+   "name": "고추장아찌",
+   "containerType": "dish",
+   "categoryId": "pickled-pepper",
+   "nameI18n": {
+    "en": "Pickled Chili",
+    "zh": "泡椒",
+    "ja": "唐辛子漬け"
+   }
+  },
+  {
+   "id": "chili-oil",
+   "name": "고추기름",
+   "containerType": "dish",
+   "categoryId": "chili-oil",
+   "nameI18n": {
+    "en": "Chili Oil",
+    "zh": "红油",
+    "ja": "ラー油"
+   }
+  },
+  {
+   "id": "peanut-powder",
+   "name": "땅콩가루",
+   "containerType": "dish",
+   "categoryId": "peanut-powder",
+   "nameI18n": {
+    "en": "Crushed Peanuts",
+    "zh": "花生碎",
+    "ja": "砕きピーナッツ"
+   }
+  },
+  {
+   "id": "sesame",
+   "name": "참깨",
+   "containerType": "dish",
+   "categoryId": "sesame",
+   "nameI18n": {
+    "en": "Sesame Seeds",
+    "zh": "芝麻",
+    "ja": "いりごま"
+   }
+  },
+  {
+   "id": "sesame-oil",
+   "name": "참기름",
+   "containerType": "dish",
+   "categoryId": "sesame-oil",
+   "nameI18n": {
+    "en": "Sesame Oil",
+    "zh": "香油",
+    "ja": "ごま油"
+   }
+  },
+  {
+   "id": "balsamic",
+   "name": "발사믹식초",
+   "containerType": "dish",
+   "categoryId": "balsamic",
+   "nameI18n": {
+    "en": "Balsamic Vinegar",
+    "zh": "意式黑醋",
+    "ja": "バルサミコ酢"
+   }
+  },
+  {
+   "id": "seafood-soy",
+   "name": "해산물간장",
+   "containerType": "dish",
+   "categoryId": "seafood-soy",
+   "nameI18n": {
+    "en": "Seafood Soy Sauce",
+    "zh": "海鲜酱油",
+    "ja": "海鮮醤油"
+   }
+  },
+  {
+   "id": "beef-sauce",
+   "name": "소고기 소스",
+   "containerType": "dish",
+   "categoryId": "spicy-meat-sauce",
+   "nameI18n": {
+    "en": "Beef Sauce",
+    "zh": "牛肉酱",
+    "ja": "牛肉ソース"
+   }
+  },
+  {
+   "id": "mushroom-sauce",
+   "name": "버섯 소스",
+   "containerType": "dish",
+   "categoryId": "mushroom-sauce",
+   "nameI18n": {
+    "en": "Mushroom Sauce",
+    "zh": "香菇酱",
+    "ja": "きのこソース"
+   }
+  },
+  {
+   "id": "spicy-meat-sauce",
+   "name": "매콤 고기 소스",
+   "containerType": "dish",
+   "categoryId": "spicy-meat-sauce",
+   "nameI18n": {
+    "en": "Spicy Meat Sauce",
+    "zh": "香辣肉酱",
+    "ja": "辛口肉ソース"
+   }
+  },
+  {
+   "id": "kimchi",
+   "name": "배추김치",
+   "containerType": "dish",
+   "categoryId": "kimchi",
+   "nameI18n": {
+    "en": "Kimchi",
+    "zh": "辣白菜",
+    "ja": "キムチ"
+   }
+  },
+  {
+   "id": "chili-doushi-sauce",
+   "name": "칠리두시소스",
+   "containerType": "dish",
+   "categoryId": "chili-doushi-sauce",
+   "nameI18n": {
+    "en": "Chili Douchi Sauce",
+    "zh": "豆豉辣酱",
+    "ja": "豆豉チリソース"
+   }
+  },
+  {
+   "id": "sweet-chili-sauce",
+   "name": "스위트칠리소스",
+   "containerType": "dish",
+   "categoryId": "sweet-chili-sauce",
+   "nameI18n": {
+    "en": "Sweet Chili Sauce",
+    "zh": "甜辣酱",
+    "ja": "スイートチリ"
+   }
+  },
+  {
+   "id": "horse-oil",
+   "name": "마유",
+   "containerType": "bottle",
+   "categoryId": "horse-oil",
+   "nameI18n": {
+    "en": "Sichuan Pepper Oil",
+    "zh": "花椒油",
+    "ja": "ホアジャオ油"
+   }
+  },
+  {
+   "id": "chinese-vinegar",
+   "name": "중국 흑초",
+   "containerType": "bottle",
+   "categoryId": "chinese-vinegar",
+   "nameI18n": {
+    "en": "Black Vinegar",
+    "zh": "陈醋",
+    "ja": "黒酢"
+   }
+  },
+  {
+   "id": "white-vinegar",
+   "name": "백식초",
+   "containerType": "bottle",
+   "categoryId": "white-vinegar",
+   "nameI18n": {
+    "en": "White Vinegar",
+    "zh": "白醋",
+    "ja": "穀物酢"
+   }
+  },
+  {
+   "id": "sugar",
+   "name": "설탕",
+   "containerType": "bottle",
+   "categoryId": "sugar",
+   "nameI18n": {
+    "en": "Sugar",
+    "zh": "白糖",
+    "ja": "砂糖"
+   }
+  },
+  {
+   "id": "salt",
+   "name": "소금",
+   "containerType": "bottle",
+   "categoryId": "salt",
+   "nameI18n": {
+    "en": "Salt",
+    "zh": "盐",
+    "ja": "塩"
+   }
+  },
+  {
+   "id": "chinese-fermented-vinegar",
+   "name": "중국 발효식초",
+   "containerType": "bottle",
+   "categoryId": "chinese-vinegar",
+   "nameI18n": {
+    "en": "Aged Vinegar",
+    "zh": "老陈醋",
+    "ja": "中国熟成酢"
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": "케찹",
+   "containerType": "bottle",
+   "categoryId": "ketchup",
+   "nameI18n": {
+    "en": "Ketchup",
+    "zh": "番茄酱",
+    "ja": "ケチャップ"
+   }
+  },
+  {
+   "id": "tartar-sauce",
+   "name": "타르타르",
+   "containerType": "bottle",
+   "categoryId": "tartar-sauce",
+   "nameI18n": {
+    "en": "Tartar Sauce",
+    "zh": "塔塔酱",
+    "ja": "タルタルソース"
+   }
+  },
+  {
+   "id": "honey-mustard",
+   "name": "허니머스타드",
+   "containerType": "bottle",
+   "categoryId": "honey-mustard",
+   "nameI18n": {
+    "en": "Honey Mustard",
+    "zh": "蜂蜜芥末酱",
+    "ja": "ハニーマスタード"
+   }
+  },
+  {
+   "id": "condensed-milk",
+   "name": "연유",
+   "containerType": "bottle",
+   "categoryId": "condensed-milk",
+   "nameI18n": {
+    "en": "Condensed Milk",
+    "zh": "炼乳",
+    "ja": "練乳"
+   }
+  },
+  {
+   "id": "sesame-bottle",
+   "name": "참깨",
+   "containerType": "bottle",
+   "categoryId": "sesame",
+   "nameI18n": {
+    "en": "Sesame Seeds",
+    "zh": "芝麻",
+    "ja": "いりごま"
+   }
+  },
+  {
+   "id": "sansho-oil",
+   "name": "산초기름",
+   "containerType": "bottle",
+   "categoryId": "horse-oil",
+   "nameI18n": {
+    "en": "Sansho Oil",
+    "zh": "藤椒油",
+    "ja": "山椒油"
+   }
+  },
+  {
+   "id": "peanut-powder-bottle",
+   "name": "땅콩 가루",
+   "containerType": "bottle",
+   "categoryId": "peanut-powder",
+   "nameI18n": {
+    "en": "Crushed Peanuts",
+    "zh": "花生碎",
+    "ja": "砕きピーナッツ"
+   }
+  },
+  {
+   "id": "allulose",
+   "name": "알룰로스",
+   "containerType": "bottle",
+   "categoryId": "sugar",
+   "nameI18n": {
+    "en": "Allulose",
+    "zh": "阿洛酮糖",
+    "ja": "アルロース"
+   }
+  },
+  {
+   "id": "seasoned-chili-powder",
+   "name": "양념고추가루",
+   "containerType": "bottle",
+   "categoryId": "chili-powder",
+   "nameI18n": {
+    "en": "Seasoned Chili Flakes",
+    "zh": "调味辣椒面",
+    "ja": "味付け唐辛子"
+   }
+  },
+  {
+   "id": "seafood-soy-bottle",
+   "name": "해물간장",
+   "containerType": "bottle",
+   "categoryId": "seafood-soy",
+   "nameI18n": {
+    "en": "Seafood Soy Sauce",
+    "zh": "海鲜酱油",
+    "ja": "海鮮醤油"
+   }
+  },
+  {
+   "id": "balsamic-bottle",
+   "name": "발사믹식초",
+   "containerType": "bottle",
+   "categoryId": "balsamic",
+   "nameI18n": {
+    "en": "Balsamic Vinegar",
+    "zh": "意式黑醋",
+    "ja": "バルサミコ酢"
+   }
+  },
+  {
+   "id": "custom-4c99d0bb",
+   "name": "와사비",
+   "containerType": "bottle",
+   "categoryId": "cat-fcc85aa0",
+   "nameI18n": {
+    "en": "Wasabi",
+    "zh": "芥末",
+    "ja": "わさび"
+   }
+  },
+  {
+   "id": "custom-66ac0be6",
+   "name": "매콤 소고기 소스",
+   "containerType": "dish",
+   "categoryId": "spicy-meat-sauce",
+   "nameI18n": {
+    "en": "Spicy Beef Sauce",
+    "zh": "香辣牛肉酱",
+    "ja": "辛口牛肉ソース"
+   }
+  },
+  {
+   "id": "custom-1897adc2",
+   "name": "발효두부",
+   "containerType": "bottle",
+   "categoryId": "fermented-tofu",
+   "nameI18n": {
+    "en": "Fermented Tofu",
+    "zh": "腐乳",
+    "ja": "腐乳"
+   }
+  },
+  {
+   "id": "custom-092e8976",
+   "name": "칠리두시소스",
+   "containerType": "bottle",
+   "categoryId": "chili-doushi-sauce",
+   "nameI18n": {
+    "en": "Chili Douchi Sauce",
+    "zh": "豆豉辣酱",
+    "ja": "豆豉チリソース"
+   }
+  },
+  {
+   "id": "custom-a0f24078",
+   "name": "부추소스",
+   "containerType": "bottle",
+   "categoryId": "chive-sauce",
+   "nameI18n": {
+    "en": "Chive Sauce",
+    "zh": "韭菜花酱",
+    "ja": "ニラだれ"
+   }
+  },
+  {
+   "id": "custom-29ae2f1c",
+   "name": "베트남고추",
+   "containerType": "dish",
+   "categoryId": "thai-pepper",
+   "nameI18n": {
+    "en": "Vietnamese Chili",
+    "zh": "越南辣椒",
+    "ja": "ベトナム唐辛子"
+   }
+  },
+  {
+   "id": "custom-3cb9e86e",
+   "name": "빨간고추",
+   "containerType": "dish",
+   "categoryId": "thai-pepper",
+   "nameI18n": {
+    "en": "Red Chili",
+    "zh": "红辣椒",
+    "ja": "赤唐辛子"
+   }
+  },
+  {
+   "id": "custom-ed0927d0",
+   "name": "식초",
+   "containerType": "dish",
+   "categoryId": "white-vinegar",
+   "nameI18n": {
+    "en": "Vinegar",
+    "zh": "醋",
+    "ja": "酢"
+   }
+  },
+  {
+   "id": "custom-f09ef4d4",
+   "name": "칠리소스",
+   "containerType": "dish",
+   "categoryId": "sweet-chili-sauce",
+   "nameI18n": {
+    "en": "Chili Sauce",
+    "zh": "辣椒酱",
+    "ja": "チリソース"
+   }
+  },
+  {
+   "id": "custom-7d6a9d3a",
+   "name": "버섯 볶음장",
+   "containerType": "dish",
+   "categoryId": "mushroom-sauce",
+   "nameI18n": {
+    "en": "Mushroom Paste",
+    "zh": "香菇炒酱",
+    "ja": "きのこ味噌"
+   }
+  },
+  {
+   "id": "custom-bec7bb38",
+   "name": "고춧가루",
+   "containerType": "bottle",
+   "categoryId": "chili-powder",
+   "nameI18n": {
+    "en": "Chili Flakes",
+    "zh": "辣椒面",
+    "ja": "粉唐辛子"
+   }
+  },
+  {
+   "id": "custom-c4d866ce",
+   "name": "데리야끼",
+   "containerType": "bottle",
+   "categoryId": "cat-9e4c8410",
+   "nameI18n": {
+    "en": "Teriyaki Sauce",
+    "zh": "照烧汁",
+    "ja": "照り焼きソース"
+   }
+  },
+  {
+   "id": "custom-71b65174",
+   "name": "매콤 소고기 볶음장",
+   "containerType": "dish",
+   "categoryId": "spicy-meat-sauce",
+   "nameI18n": {
+    "en": "Spicy Beef Paste",
+    "zh": "香辣牛肉炒酱",
+    "ja": "辛口牛肉味噌"
+   }
+  },
+  {
+   "id": "custom-e66a86bf",
+   "name": "흑초",
+   "containerType": "bottle",
+   "categoryId": "chinese-vinegar",
+   "nameI18n": {
+    "en": "Black Vinegar",
+    "zh": "黑醋",
+    "ja": "黒酢"
+   }
+  },
+  {
+   "id": "custom-4fc29c94",
+   "name": "해산물간장",
+   "containerType": "bottle",
+   "categoryId": "seafood-soy",
+   "nameI18n": {
+    "en": "Seafood Soy Sauce",
+    "zh": "海鲜酱油",
+    "ja": "海鮮醤油"
+   }
+  },
+  {
+   "id": "custom-7d872e3b",
+   "name": "용가참깨소스",
+   "containerType": "dish",
+   "categoryId": "sesame-sauce",
+   "nameI18n": {
+    "en": "Yongga Sesame Sauce",
+    "zh": "龍歌芝麻酱",
+    "ja": "ヨンガごまだれ"
+   }
+  },
+  {
+   "id": "custom-8c293c1a",
+   "name": "단동 식초",
+   "containerType": "bottle",
+   "categoryId": "cat-ec82c519",
+   "nameI18n": {
+    "en": "Dandong Vinegar",
+    "zh": "丹东醋",
+    "ja": "丹東酢"
+   }
+  },
+  {
+   "id": "custom-46bb7934",
+   "name": "생와사비",
+   "containerType": "bottle",
+   "categoryId": "cat-fcc85aa0",
+   "nameI18n": {
+    "en": "Fresh Wasabi",
+    "zh": "鲜芥末",
+    "ja": "生わさび"
+   }
+  },
+  {
+   "id": "custom-e497ecfd",
+   "name": "설탕",
+   "containerType": "dish",
+   "categoryId": "sugar",
+   "nameI18n": {
+    "en": "Sugar",
+    "zh": "白糖",
+    "ja": "砂糖"
+   }
+  },
+  {
+   "id": "custom-439ed12b",
+   "name": "소금",
+   "containerType": "dish",
+   "categoryId": "salt",
+   "nameI18n": {
+    "en": "Salt",
+    "zh": "盐",
+    "ja": "塩"
+   }
+  }
+ ],
+ "branches": [
+  {
+   "id": "gangnam",
+   "name": "강남",
+   "nameI18n": {
+    "en": "Gangnam",
+    "zh": "江南",
+    "ja": "江南"
+   }
+  },
+  {
+   "id": "myeongdong",
+   "name": "명동",
+   "nameI18n": {
+    "en": "Myeongdong",
+    "zh": "明洞",
+    "ja": "明洞"
+   }
+  },
+  {
+   "id": "konkuk",
+   "name": "건대",
+   "nameI18n": {
+    "en": "Konkuk Univ.",
+    "zh": "建大",
+    "ja": "建大"
+   }
+  },
+  {
+   "id": "daehangno",
+   "name": "대학로",
+   "nameI18n": {
+    "en": "Daehak-ro",
+    "zh": "大学路",
+    "ja": "大学路"
+   }
+  },
+  {
+   "id": "ansan",
+   "name": "안산",
+   "nameI18n": {
+    "en": "Ansan",
+    "zh": "安山",
+    "ja": "安山"
+   }
+  },
+  {
+   "id": "cheonan",
+   "name": "천안",
+   "nameI18n": {
+    "en": "Cheonan",
+    "zh": "天安",
+    "ja": "天安"
+   }
+  },
+  {
+   "id": "incheon-guwol",
+   "name": "인천구월",
+   "nameI18n": {
+    "en": "Incheon Guwol",
+    "zh": "仁川九月",
+    "ja": "仁川九月"
+   }
+  },
+  {
+   "id": "daegu-dongseongro",
+   "name": "대구동성로",
+   "nameI18n": {
+    "en": "Daegu Dongseong-ro",
+    "zh": "大邱东城路",
+    "ja": "大邱東城路"
+   }
+  },
+  {
+   "id": "busan-seomyeon",
+   "name": "부산서면",
+   "nameI18n": {
+    "en": "Busan Seomyeon",
+    "zh": "釜山西面",
+    "ja": "釜山西面"
+   }
+  },
+  {
+   "id": "daejeon",
+   "name": "대전",
+   "nameI18n": {
+    "en": "Daejeon",
+    "zh": "大田",
+    "ja": "大田"
+   }
+  },
+  {
+   "id": "busan-haeundae",
+   "name": "부산해운대",
+   "nameI18n": {
+    "en": "Busan Haeundae",
+    "zh": "釜山海云台",
+    "ja": "釜山海雲台"
+   }
+  },
+  {
+   "id": "branch-25976e96",
+   "name": "광주충장로",
+   "nameI18n": {
+    "en": "Gwangju Chungjang-ro",
+    "zh": "光州忠壮路",
+    "ja": "光州忠壮路"
+   }
+  },
+  {
+   "id": "branch-654ca57f",
+   "name": "잠실방이",
+   "nameI18n": {
+    "en": "Jamsil Bangi",
+    "zh": "蚕室芳荑",
+    "ja": "蚕室芳荑"
+   }
+  },
+  {
+   "id": "branch-826ed5a8",
+   "name": "동대문현대아울렛",
+   "nameI18n": {
+    "en": null,
+    "zh": null,
+    "ja": null
+   }
+  },
+  {
+   "id": "branch-c608e227",
+   "name": "울산삼산",
+   "nameI18n": {
+    "en": null,
+    "zh": null,
+    "ja": null
+   }
+  }
+ ]
+}
