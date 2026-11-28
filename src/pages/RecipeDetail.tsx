@@ -180,7 +180,7 @@ function RecipePage({ r }: { r: Recipe }) {
 
           {tab === 'recipe' ? (
             <>
-              {r.brand === 'yongga' && <BranchGuide items={r.items} />}
+              {r.brand === 'yongga' && <BranchGuide recipeId={r.id} items={r.items} />}
               <Checklist items={r.items} />
               {detail && <DetailSections d={detail} />}
             </>

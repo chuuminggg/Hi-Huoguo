@@ -1,4 +1,5 @@
-import { YONGGA_CATEGORY, type BarLayout, type BranchLayoutResponse, type Slot } from '../data/branches'
+import { INGREDIENT_MAP } from '../data/ingredients'
+import { YONGGA_BRANCHES, YONGGA_CATEGORY, type BarLayout, type BranchLayoutResponse, type Slot } from '../data/branches'
 import type { RecipeItem } from '../types'
 
 export type Side = 'left' | 'right'
@@ -59,4 +60,57 @@ export function sortBySide(steps: GuideStep[], bar: BarLayout, side: Side): Guid
     if (pa && pb) return cmp(pa, pb)
     return pa ? -1 : pb ? 1 : 0
   })
+}
+
+/** 선택한 소스바에 없는 재료 */
+export const missingIn = (bar: BarLayout, steps: GuideStep[]) => steps.filter((s) => !slotOf(bar, s.categoryId))
+
+export const stepName = (s: GuideStep) => INGREDIENT_MAP.get(s.item.id)?.name ?? s.item.id
+
+/** 주소에 담는 소스바 키: "A 소스바 (2층)" → "A". 알파벳이 없으면 순번 */
+export const barKey = (bar: BarLayout, index: number) => /^([A-Z]{1,2})\b/.exec(bar.locationName.trim())?.[1] ?? String(index + 1)
+
+// 마지막으로 고른 지점은 기기에 기억한다
+const BRANCH_KEY = 'hh:yongga-branch'
+
+export function loadBranch() {
+  try {
+    const v = localStorage.getItem(BRANCH_KEY)
+    return v && YONGGA_BRANCHES.some((b) => b.id === v) ? v : ''
+  } catch {
+    return ''
+  }
+}
+
+export function saveBranch(id: string) {
+  try {
+    localStorage.setItem(BRANCH_KEY, id)
+  } catch {
+    /* 저장 안 돼도 동작에는 문제없음 */
+  }
+}
+
+type LockableOrientation = ScreenOrientation & { lock?: (o: 'landscape') => Promise<void> }
+
+/**
+ * 전체 화면 + 가로 고정 (안드로이드 Chrome 등). 사용자 클릭 안에서 불러야 한다.
+ * 지원하지 않는 기기(아이폰 Safari 등)에서는 조용히 실패하고, 페이지가 CSS로 돌려 보여준다.
+ */
+export async function enterLandscape() {
+  if (!matchMedia('(pointer: coarse)').matches) return
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })
+    await (screen.orientation as LockableOrientation | undefined)?.lock?.('landscape')
+  } catch {
+    /* 미지원 */
+  }
+}
+
+export function exitLandscape() {
+  try {
+    screen.orientation?.unlock?.()
+  } catch {
+    /* 미지원 */
+  }
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
 }

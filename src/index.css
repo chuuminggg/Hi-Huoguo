@@ -55,6 +55,20 @@ body {
   word-break: keep-all;
 }
 
+.landscape-stage { position: fixed; inset: 0; }
+/* 가로 고정이 안 되는 폰(아이폰 등)을 세로로 들고 있으면 화면을 90° 돌려 가로로 펼친다.
+   폰을 실제로 눕히면 orientation이 landscape가 되어 자동으로 풀린다 */
+@media (pointer: coarse) and (orientation: portrait) {
+  .landscape-stage {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}
+
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
