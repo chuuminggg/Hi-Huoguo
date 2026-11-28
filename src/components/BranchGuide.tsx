@@ -93,7 +93,7 @@ export default function BranchGuide({ items }: { items: RecipeItem[] }) {
         ) : (
           <div className="grid gap-3">
             {layouts.length > 1 && (
-              <Field label="소스바 위치 선택">
+              <Field label="현재 위치 선택">
                 <div className="flex flex-wrap gap-2">
                   {layouts.map((l, i) => (
                     <Chip key={l.locationId} on={i === barIdx} onClick={() => setBarIdx(i)}>
