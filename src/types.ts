@@ -29,7 +29,7 @@ export const SOUPS_BY_BRAND: Record<Brand, readonly BrothSoup[]> = { haidilao: H
 export type BrothSoup = (typeof HAIDILAO_SOUPS)[number] | (typeof YONGGA_SOUPS)[number]
 export type Soup = BrothSoup | '모든 탕'
 
-/** 용가 소스의 맛 정보 */
+/** 용가 공식 사이트의 맛 정보 */
 export interface Taste {
   numbing?: string
   sweetSalty?: string

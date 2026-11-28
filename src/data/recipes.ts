@@ -5,8 +5,7 @@ const t = (id: string, amount: number) => x(id, amount, '티스푼')
 const pinch = (id: string, amount = 1) => x(id, amount, '꼬집')
 const free = (id: string, note = '취향껏') => x(id, null, '스푼', note)
 
-const CELEB = { label: '셀럽 공개 레시피' }
-const RIIZE = { label: '라이즈 공개 레시피' }
+const YONGGA = (uuid: string) => ({ label: '용가 공식 소스 레시피', url: `https://sauce.yonggakorea.com/recipes/${uuid}` })
 
 export const RECIPES: Recipe[] = [
   // ───────── 하이디라오 ─────────
@@ -50,7 +49,6 @@ export const RECIPES: Recipe[] = [
     flavor: '개운·매콤', spice: 2, tags: ['새콤', '매콤', '짭짤'], emoji: '🧅',
     items: [x('h-onion', 3, '국자'), x('h-scallion', 1), free('h-thai'), x('h-soy', 2), x('h-vinegar', 1, '스푼', '0.7~1스푼'), x('h-garlic', 0.5), x('h-oyster', 0.3), x('h-chilioil', 0.3), free('h-sesame')],
     tip: '양파를 듬뿍 넣어 개운하게 먹는 간장 베이스 버전.',
-    source: CELEB,
   },
   {
     id: 'hdl-kwakbum', brand: 'haidilao', kind: 'celeb', name: '곽범소스', by: '곽범',
@@ -58,7 +56,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-oyster', 1), x('h-chilioil', 3), x('h-garlic', 1), x('h-scallion', 1), x('h-sesame', 1)],
     tip: '재료 다섯 가지로 끝나는 미니멀 조합. 고추기름 3스푼이 맛의 중심이에요.',
     soups: ['청유훠궈', '소기름훠궈'], soupNote: '고추기름 향이 홍탕 기름과 겹쳐서, 홍탕에 담갔다 뺀 고기에 특히 잘 붙어요.',
-    source: CELEB,
   },
   {
     id: 'hdl-youngji', brand: 'haidilao', kind: 'celeb', name: '영지소스', by: '이영지',
@@ -66,13 +63,11 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-chili', 1.5), x('h-thai', 2), x('h-chilipowder', 2, '스푼'), x('h-scallion', 1.5), x('h-garlic', 1), x('h-sesameoil', 2, '바퀴'), x('h-soy', 1, '바퀴'), free('h-sesame', '적당히'), free('h-sugar', '적당히'), free('h-peanuts', '적당히')],
     tip: '태국고추와 고춧가루로 매운맛을 확실하게 끌어올린 땅콩 베이스예요.',
     soups: ['토마토탕', '삼선탕'], soupNote: '소스가 충분히 매워서 순한 국물과 짝지으면 맵기 균형이 맞아요.',
-    source: CELEB,
   },
   {
     id: 'hdl-sundi', brand: 'haidilao', kind: 'celeb', name: '쑨디소스', by: '쑨디',
     flavor: '고소·칼칼', spice: 2, tags: ['고소', '감칠맛'], emoji: '🥜',
     items: [x('h-peanuts', 2), x('h-scallion', 1.5), x('h-beef', 0.5), x('h-hotpot', 0.5), x('h-garlic', 0.5), x('h-chili', 0.5), x('h-oyster', 0.5), x('h-peanut', 0.25)],
-    source: CELEB,
   },
   {
     id: 'hdl-sundi2', brand: 'haidilao', kind: 'celeb', name: '쑨디소스 2', by: '쑨디',
@@ -87,7 +82,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-soy', 4), x('h-garlic', 3), x('h-scallion', 1), x('h-peanut', 1), x('h-oyster', 1), x('h-mala', 1, '스푼', '선택'), free('h-thai', '선택 · 살짝')],
     tip: '마늘 3스푼이 주인공인 간장 소스. 간장은 4스푼을 넘기지 마세요.',
     soups: ['삼선탕', '후추탕', '청유훠궈'], soupNote: '기본형은 맑은 탕과, 마라시즈닝을 더한 버전은 청유훠궈와 잘 맞아요.',
-    source: CELEB,
   },
   {
     id: 'hdl-parkeunyoung', brand: 'haidilao', kind: 'celeb', name: '박은영소스', by: '박은영 셰프',
@@ -103,7 +97,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-scallion', 0.5), x('h-sugar', 0.5, '스푼'), x('h-chive', 0.5), x('h-tofu', 0.5), free('h-cilantro', '선택')],
     tip: '발효두부소스와 구채장이 맛을 결정해요. 둘 다 0.5스푼이면 충분해요.',
     soups: ['삼선탕', '버섯탕'], soupNote: '구채장·부유는 베이징식 맑은 샤브샤브에 곁들이는 재료라 맑은 탕과 궁합이 좋아요.',
-    source: CELEB,
   },
   {
     id: 'hdl-hanjin', brand: 'haidilao', kind: 'celeb', name: '한진소스', by: 'TWS 한진',
@@ -134,7 +127,6 @@ export const RECIPES: Recipe[] = [
     flavor: '감칠·복합', spice: 2, tags: ['감칠맛', '고소', '매콤'], emoji: '🍲',
     items: [x('h-peanut', 2), free('h-scallion'), x('h-oyster', 0.25), x('h-beef', 1), x('h-peanuts', 0.5), x('h-hotpot', 2), x('h-garlic', 0.5), free('h-chilioil', '조금 · 생략 가능'), x('h-mushroom', 0.5), free('h-thai', '조금')],
     tip: '원본 레시피에는 튀긴 대두를 취향껏 올려요.',
-    source: CELEB,
   },
   {
     id: 'hdl-mark', brand: 'haidilao', kind: 'celeb', name: '마크소스', by: 'NCT 마크',
@@ -150,7 +142,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 1.5), x('h-scallion', 1), x('h-cilantro', 1), x('h-garlic', 1.5), x('h-vinegar', 3), x('h-peanuts', 1)],
     tip: '중국식초 3스푼으로 느끼함을 확 잡는 개운한 소스예요.',
     soups: ['소기름훠궈', '우유마라'], soupNote: '식초가 많아서 기름지거나 진한 국물과 짝지을 때 진가가 나와요.',
-    source: CELEB,
   },
   {
     id: 'hdl-felix', brand: 'haidilao', kind: 'celeb', name: '필릭스소스', by: '스트레이 키즈 필릭스',
@@ -158,7 +149,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 1), x('h-garlic', 1), pinch('h-scallion', 2), x('h-mala', 1), x('h-onion', 1), x('h-hotpot', 1)],
     tip: '마라시즈닝으로 얼얼한 정통 마라 맛을 살린 조합이에요.',
     soups: ['청유훠궈', '소기름훠궈'], soupNote: '정통 마라 계열 소스라 마라 국물과 맛의 방향이 같아요.',
-    source: CELEB,
   },
   {
     id: 'hdl-mala', brand: 'haidilao', kind: 'celeb', name: '마라소스', by: '꿀팁 게시판',
@@ -175,7 +165,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-sesameoil', 3), x('h-garlic', 1), x('h-oyster', 1), free('h-scallion', '적당히'), free('h-beef', '조금'), free('h-chili', '조금')],
     tip: '참기름을 넉넉히 넣어 고소함을 확 끌어올린 간단한 조합이에요.',
     soups: ['삼선탕', '버섯탕'], soupNote: '참기름 베이스라 맑은 탕에 찍었을 때 고소함이 가장 잘 살아요.',
-    source: RIIZE,
   },
   {
     id: 'hdl-riize-seongchan', brand: 'haidilao', kind: 'celeb', name: '성찬소스', by: '라이즈 성찬',
@@ -183,7 +172,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-chili', 1), x('h-minced', 2), x('h-garlic', 1), x('h-peanuts', 1), free('h-scallion', '쪽파 많이 + 대파 0.5스푼')],
     tip: '국물이 매울수록 빛나는 달달한 참깨 소스예요.',
     soups: ['청유훠궈', '우유마라'], soupNote: '달콤한 칠리소스가 마라의 매운맛을 부드럽게 받아 줘요.',
-    source: RIIZE,
   },
   {
     id: 'hdl-riize-wonbin', brand: 'haidilao', kind: 'celeb', name: '원빈소스', by: '라이즈 원빈',
@@ -191,7 +179,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-garlic', 2), x('h-sesameoil', 2), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-chilioil', 1), x('h-vinegar', 1), x('h-hotpot', 0.5), free('h-onion', '소량'), free('h-thai', '소량'), free('h-chilipowder', '소량'), free('h-bean', '소량'), free('h-oyster', '소량')],
     tip: '다진마늘 2스푼과 참기름 2스푼이 뼈대. 나머지는 눈대중이어도 맛이 잡혀요.',
     soups: ['소기름훠궈', '청유훠궈'], soupNote: '중국식초가 기름진 국물을 끊어 줘서 기름 많은 탕과 잘 맞아요.',
-    source: RIIZE,
   },
   {
     id: 'hdl-riize-shotaro', brand: 'haidilao', kind: 'celeb', name: '쇼타로소스', by: '라이즈 쇼타로',
@@ -199,7 +186,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-peanut', 2), x('h-garlic', 1), x('h-minced', 0.5), free('h-oyster', '소량'), free('h-chilipowder', '소량'), free('h-scallion', '쪽파 듬뿍'), x('h-soybean', 0.5, '스푼', '맨 마지막에 올리기')],
     tip: '튀긴 대두는 맨 마지막에 올려야 바삭하게 씹혀요.',
     soups: ['토마토탕', '버섯탕'], soupNote: '맵지 않은 고소한 소스라 순한 국물과 편하게 어울려요.',
-    source: RIIZE,
   },
   {
     id: 'hdl-riize-eunseok', brand: 'haidilao', kind: 'celeb', name: '은석소스', by: '라이즈 은석',
@@ -207,7 +193,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-soy', 3), x('h-sugar', 1, '스푼'), x('h-beef', 1), x('h-minced', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-garlic', 0.5), free('h-mushroom', '소량'), free('h-onion', '소량'), x('h-sesameoil', 0.5, '스푼', '마지막에 두르기')],
     tip: '설탕 1스푼이 간장 3스푼의 짠맛을 잡아 주는 유일한 재료예요.',
     soups: ['삼계탕', '버섯탕', '토마토탕'], soupNote: '고추가 하나도 안 들어가서 아이와 함께 순한 탕을 먹을 때 좋아요.',
-    source: RIIZE,
   },
   {
     id: 'hdl-riize-anton', brand: 'haidilao', kind: 'celeb', name: '앤톤소스', by: '라이즈 앤톤',
@@ -215,7 +200,6 @@ export const RECIPES: Recipe[] = [
     items: [x('h-vinegar', 2), x('h-peanut', 0.5), x('h-peanuts', 0.5), x('h-garlic', 1), x('h-scallion', 1, '스푼', '쪽파'), x('h-minced', 1), x('h-cilantro', 1), x('h-hotpot', 0.5), x('h-chilioil', 0.5)],
     tip: '라이즈 중 유일하게 고수가 들어가요. 못 먹으면 쪽파 1스푼으로 대신하세요.',
     soups: ['소기름훠궈', '청유훠궈'], soupNote: '식초 위주의 가벼운 소스라 기름진 국물을 계속 먹어도 물리지 않아요.',
-    source: RIIZE,
   },
 
   // ───────── 용가훠궈 ─────────
@@ -225,6 +209,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 2), x('y-scallion', 1), x('y-tofu', 0.5), x('y-thai', 0.5), x('y-chilioil', 1), x('y-cilantro', 1), x('y-garlic', 1), x('y-chive', 0.5), x('y-oyster', 0.5), x('y-peanutpowder', 0.5), x('y-sesame', 0.5)],
     soups: ['모든 탕', '마라홍탕', '사골탕'], tip: '땅콩가루를 더할수록 식감이 좋아져요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: true },
+    source: YONGGA('719aea8e-9d73-46a8-bdb7-dd1ca7d65fee'),
   },
   {
     id: 'yg-garlic', brand: 'yongga', kind: 'official', name: '마늘소스', by: '용가 공식',
@@ -232,6 +217,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesameoil', 2), x('y-garlic', 1), x('y-oyster', 0.5), x('y-peanutpowder', 0.5), x('y-thai', 0.5), x('y-sesame', 0.5), x('y-scallion', 0.5), x('y-cilantro', 0.5), x('y-vinegar', 0.5)],
     soups: ['모든 탕', '마라홍탕', '청고추탕'], tip: '매운 게 부담되면 태국고추를 줄이세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: true },
+    source: YONGGA('c60fdd90-94c5-467c-ba8e-8c678da751f2'),
   },
   {
     id: 'yg-original-dry', brand: 'yongga', kind: 'official', name: '오리지널 건소스', by: '용가 공식',
@@ -239,6 +225,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-chilipowder', 1), x('y-peanutpowder', 1), x('y-sesame', 0.5), x('y-scallion', 0.5)],
     soups: ['모든 탕', '마라홍탕'], tip: '참깨 베이스가 질릴 때, 가루로만 듬뿍 찍어 먹는 건소스.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '감칠맛', aroma: '고소함', texture: '드라이', cilantro: false },
+    source: YONGGA('73665279-d073-4154-9c31-17d7966ee220'),
   },
   {
     id: 'yg-lowcal', brand: 'yongga', kind: 'official', name: '저칼로리 소스', by: '용가 공식',
@@ -246,6 +233,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-balsamic', 2), x('y-thai', 1), x('y-oyster', 0.5), x('y-scallion', 0.5), x('y-cilantro', 0.5)],
     soups: ['모든 탕', '사골탕', '버섯탕'], tip: '매운 게 부담되면 태국고추는 1/4스푼만 넣으세요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '짭짤 감칠 · 새콤', aroma: '알싸·향긋', texture: '부드러움', cilantro: true },
+    source: YONGGA('7db33fd6-933d-42a2-a0cf-28d97a9934d9'),
   },
   {
     id: 'yg-youngji', brand: 'yongga', kind: 'celeb', name: '영지소스', by: '이영지',
@@ -253,6 +241,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 2), x('y-chili', 1.5), x('y-thai', 0.5), x('y-garlic', 1), x('y-scallion', 1.5), x('y-chilipowder', 1.5), x('y-sesameoil', 1), x('y-seasoy', 1), x('y-sugar', 0.5), x('y-peanutpowder', 1), x('y-sesame', 0.5)],
     soups: ['모든 탕'], tip: '매운 게 부담되면 태국고추를 줄이세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤 감칠', aroma: '고소함', texture: '꾸덕함', cilantro: false },
+    source: YONGGA('4922160e-d7c6-446f-a775-8105565dc3d3'),
   },
   {
     id: 'yg-anyujin', brand: 'yongga', kind: 'celeb', name: '안유진소스', by: '아이브 안유진',
@@ -261,6 +250,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '토마토탕'], soupNote: '흑초가 기름진 국물을 끊어 줘서 마라홍탕·토마토탕 모두 개운하게 먹을 수 있어요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤짭짤 감칠', texture: '부드러움', cilantro: false },
     tip: '간장 베이스라 짜지기 쉬워요. 간이 세면 흑초를 0.5스푼 더 넣으세요.',
+    source: YONGGA('7fc5d8e6-a05c-4ffc-8200-10c725d735ef'),
   },
   {
     id: 'yg-geonhee', brand: 'yongga', kind: 'celeb', name: '건희소스', by: '원어스 건희',
@@ -268,6 +258,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 1), x('y-chili', 2.5), x('y-beef', 0.5), x('y-garlic', 0.5), x('y-scallion', 0.5), x('y-chilipowder', 0.5), x('y-sugar', 0.5), x('y-peanutpowder', 1), x('y-sesame', 0.5)],
     soups: ['모든 탕'], tip: '훠궈 입문자에게 추천하는 달콤한 소스.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤', cilantro: false },
+    source: YONGGA('a037bc48-6ef0-4066-bd09-386bd1b249ad'),
   },
   {
     id: 'yg-tzuyang', brand: 'yongga', kind: 'celeb', name: '쯔양소스', by: '쯔양',
@@ -276,6 +267,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕'], soupNote: '맛이 묵직해서 사골탕처럼 담백한 국물과 짝지으면 균형이 맞아요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', texture: '꾸덕함', cilantro: false },
     tip: '짠 재료가 다섯 가지라 처음엔 굴소스를 빼고 만든 뒤 싱거울 때만 넣으세요.',
+    source: YONGGA('2de09e18-7162-4fbc-9aaf-84148d1a6350'),
   },
   {
     id: 'yg-mark', brand: 'yongga', kind: 'celeb', name: '마크소스', by: 'NCT 마크',
@@ -284,6 +276,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '토마토탕'], soupNote: '마늘과 태국고추가 강해서 진한 마라홍탕에도 묻히지 않아요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', cilantro: false },
     tip: '감칠맛 재료가 넷이나 겹쳐요. 짜면 굴소스부터 0.5스푼으로 줄이세요.',
+    source: YONGGA('4af1215c-2a04-498b-be7c-f7649ef0a02e'),
   },
   {
     id: 'yg-youngk', brand: 'yongga', kind: 'celeb', name: '영케이소스', by: '데이식스 영케이',
@@ -291,6 +284,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesame-sauce', 1), x('y-peanutpowder', 1), x('y-chilipowder', 0.5), x('y-garlic', 1), x('y-oyster', 0.5), x('y-beef', 1), x('y-douchi', 0.5), x('y-mayu', 0.5)],
     soups: ['모든 탕', '마라홍탕', '사골탕'], tip: '진한 마라향을 원하면 칠리두시소스와 마유를 더하세요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', cilantro: false },
+    source: YONGGA('634bebc2-368b-4084-8c37-6ee3c0441f1b'),
   },
   {
     id: 'yg-yeonjun', brand: 'yongga', kind: 'celeb', name: '연준소스', by: 'TXT 연준',
@@ -299,6 +293,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕'], soupNote: '단맛이 있는 감칠 소스라 마라홍탕의 매운맛을 부드럽게 받쳐 줘요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '달콤짭짤', aroma: '알싸', cilantro: false },
     tip: '짠 재료 셋이 1스푼씩 들어가요. 균형추인 스위트칠리소스는 꼭 넣으세요.',
+    source: YONGGA('5371ff71-283f-422b-b07b-45d8d603251f'),
   },
   {
     id: 'yg-wonyoung', brand: 'yongga', kind: 'celeb', name: '장원영소스', by: '아이브 장원영',
@@ -307,6 +302,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕'], soupNote: '꾸덕한 땅콩 질감이 마라홍탕의 매운 국물을 감싸 줘요.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '달콤 감칠', texture: '꾸덕함', cilantro: true },
     tip: '참깨소스와 땅콩가루를 1:1로 맞추는 게 핵심이에요.',
+    source: YONGGA('2492b11b-3dc2-4109-9b28-983810d87ab7'),
   },
   {
     id: 'yg-felix', brand: 'yongga', kind: 'celeb', name: '필릭스소스', by: '스트레이 키즈 필릭스',
@@ -315,6 +311,7 @@ export const RECIPES: Recipe[] = [
     soups: ['모든 탕', '마라홍탕', '사골탕'], soupNote: '깔끔한 소스라 사골탕의 담백함을 해치지 않고, 마라홍탕과도 무난해요.',
     taste: { numbing: '약간 얼얼', sweetSalty: '짭짤 감칠', aroma: '알싸', cilantro: false },
     tip: '스푼으로 넣는 건 참깨소스와 마늘뿐. 나머지 셋은 꼬집이에요.',
+    source: YONGGA('956712e9-abe1-4fc2-bc80-f7355400bd20'),
   },
   {
     id: 'yg-sohee', brand: 'yongga', kind: 'celeb', name: '소희소스', by: '라이즈 소희',
@@ -322,6 +319,7 @@ export const RECIPES: Recipe[] = [
     items: [x('y-sesameoil', 3), x('y-garlic', 1), x('y-oyster', 1), x('y-beef', 0.5), x('y-chili', 0.5, '스푼', '0~0.5스푼 추천'), x('y-scallion', 1)],
     soups: ['사골탕', '버섯탕'], tip: '참기름 베이스라 맑은 탕과 잘 맞아요. 스위트칠리소스는 조금만.',
     taste: { numbing: '얼얼하지 않음', sweetSalty: '짭짤 감칠', aroma: '고소함', cilantro: false },
+    source: YONGGA('738f6d9e-61f4-4647-b9b1-8c4c4d9a2c5a'),
   },
 ]
 
