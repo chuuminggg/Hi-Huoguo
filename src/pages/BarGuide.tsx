@@ -100,11 +100,11 @@ function Guide({ recipeId }: { recipeId: string }) {
 
   return (
     <div className="landscape-stage z-50 flex flex-col bg-bg text-ink" role="dialog" aria-modal="true" aria-label={`${branchName} 소스바 안내`}>
-      <header className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-3 py-2">
-        <button type="button" onClick={close} aria-label="닫기" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-bold">
+      <header className="stage-x flex shrink-0 items-center gap-2.5 border-b border-line bg-surface py-1.5">
+        <button type="button" onClick={close} aria-label="닫기" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-bold">
           ✕
         </button>
-        <p className="shrink-0 truncate text-sm font-extrabold">
+        <p className="max-w-[45%] min-w-0 truncate text-sm font-extrabold">
           {branchName} · {recipe.name}
         </p>
         <div className="h-1.5 min-w-8 flex-1 overflow-hidden rounded-full bg-surface-2">
@@ -127,7 +127,7 @@ function Guide({ recipeId }: { recipeId: string }) {
         </main>
       ) : (
         <>
-          <div className="no-scrollbar flex shrink-0 items-center gap-x-4 gap-y-1.5 overflow-x-auto border-b border-line bg-surface px-3 py-1.5">
+          <div className="stage-x no-scrollbar flex shrink-0 items-center gap-x-4 overflow-x-auto border-b border-line bg-surface py-1">
             {layouts.length > 1 && (
               <Group label="현재 위치">
                 {layouts.map((l, k) => (
@@ -145,15 +145,9 @@ function Guide({ recipeId }: { recipeId: string }) {
                 ← 오른쪽
               </Pill>
             </Group>
-            {missing.length > 0 && (
-              <p className="shrink-0 text-xs font-bold whitespace-nowrap text-chili">
-                ⚠️ 없는 소스: {missing.map(stepName).join(', ')}
-                <span className="ml-1 font-medium text-muted">{layouts.length > 1 ? '· 다른 위치를 선택하거나 직원에게 문의' : '· 직원에게 문의'}</span>
-              </p>
-            )}
           </div>
 
-          <main className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-3 py-2">
+          <main className="stage-x flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-1.5">
             <div className="mx-auto w-full max-w-5xl">
               {finished ? (
                 <div className="text-center">
@@ -170,26 +164,34 @@ function Guide({ recipeId }: { recipeId: string }) {
                   </div>
                 </div>
               ) : (
-                <BarMap bar={bar} steps={ordered} current={step ? (step.categoryId ?? '__none__') : undefined} done={started ? done : undefined} />
+                <>
+                  {missing.length > 0 && (
+                    <p className="mb-1 text-[11px] leading-snug font-bold text-chili">
+                      ⚠️ 이 위치 소스바에 없는 소스: {missing.map(stepName).join(', ')}
+                      <span className="font-medium text-muted"> · {layouts.length > 1 ? '다른 위치를 선택해보시거나, 직원에게 문의해주세요' : '직원에게 문의해주세요'}</span>
+                    </p>
+                  )}
+                  <BarMap bar={bar} steps={ordered} current={step ? (step.categoryId ?? '__none__') : undefined} done={started ? done : undefined} />
+                </>
               )}
             </div>
           </main>
 
           {!finished && (
-            <footer className="pb-safe shrink-0 border-t border-line bg-surface px-3 py-2">
+            <footer className="stage-x stage-b shrink-0 border-t border-line bg-surface pt-1.5">
               <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
                 {step ? (
                   <>
                     <div className="flex shrink-0 gap-2">
                       {i > 0 && (
-                        <button type="button" onClick={() => setI(i - 1)} className="rounded-full border border-line px-4 py-2.5 text-sm font-bold">
+                        <button type="button" onClick={() => setI(i - 1)} className="rounded-full border border-line px-4 py-2 text-sm font-bold">
                           이전
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setI(i + 1)}
-                        className="rounded-full bg-chili px-6 py-2.5 text-sm font-extrabold text-white shadow-lg active:scale-[0.98]"
+                        className="rounded-full bg-chili px-6 py-2 text-sm font-extrabold text-white shadow-lg active:scale-[0.98]"
                       >
                         {i === ordered.length - 1 ? '완료' : '다음'}
                       </button>
@@ -205,7 +207,7 @@ function Guide({ recipeId }: { recipeId: string }) {
                     </div>
                   </>
                 ) : (
-                  <p className="w-full py-1.5 text-center text-sm font-bold text-muted">서있는 위치를 선택하면 담는 순서를 시작해요</p>
+                  <p className="w-full py-1 text-center text-sm font-bold text-muted">서있는 위치를 선택하면 담는 순서를 시작해요</p>
                 )}
               </div>
             </footer>

@@ -55,7 +55,16 @@ body {
   word-break: keep-all;
 }
 
-.landscape-stage { position: fixed; inset: 0; }
+/* 소스바 안내 페이지 무대. 안쪽 칸 크기는 이 무대의 크기(cqw/cqh)에 비례한다 */
+.landscape-stage {
+  position: fixed;
+  inset: 0;
+  container: stage / size;
+  /* 노치·홈 바를 피하는 여백 (무대 기준 왼/오른/아래) */
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
 /* 가로 고정이 안 되는 폰(아이폰 등)을 세로로 들고 있으면 화면을 90° 돌려 가로로 펼친다.
    폰을 실제로 눕히면 orientation이 landscape가 되어 자동으로 풀린다 */
 @media (pointer: coarse) and (orientation: portrait) {
@@ -66,8 +75,25 @@ body {
     width: 100dvh;
     height: 100dvw;
     transform: translate(-50%, -50%) rotate(-90deg);
+    /* -90° 회전: 화면 위(노치)는 무대 오른쪽, 화면 아래(홈 바)는 무대 왼쪽이 된다 */
+    --safe-l: env(safe-area-inset-bottom, 0px);
+    --safe-r: env(safe-area-inset-top, 0px);
+    --safe-b: 0px;
   }
 }
+.stage-x {
+  padding-left: max(0.75rem, var(--safe-l));
+  padding-right: max(0.75rem, var(--safe-r));
+}
+.stage-b { padding-bottom: max(0.375rem, var(--safe-b)); }
+
+/* 소스바 칸: 무대가 낮으면(폰 가로 ≈300px) 낮게, 넓으면(PC) 크게 */
+.bar-cell {
+  min-height: clamp(1.9rem, 10.5cqh, 4rem);
+  padding-block: clamp(1px, 0.6cqh, 6px);
+  font-size: clamp(9px, 1.45cqw, 14px);
+}
+.bar-cell-sub { font-size: 0.85em; }
 
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 .no-scrollbar { scrollbar-width: none; }
