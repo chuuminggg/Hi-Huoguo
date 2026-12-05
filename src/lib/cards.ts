@@ -1,6 +1,7 @@
 import type { CardModel } from '../components/SauceCard'
 import { DETAILS } from '../data/details'
 import { INGREDIENT_MAP } from '../data/ingredients'
+import { GROUP_MAP } from '../data/groups'
 import { RECIPE_MAP } from '../data/recipes'
 import type { MySauce, Recipe, RecipeItem, SauceGroup } from '../types'
 import { autoSpice } from './spice'
@@ -23,7 +24,7 @@ export function recipeCard(r: Recipe): CardModel {
   return {
     key: r.id, to: `/sauce/${r.id}`, brand: r.brand, name: r.name, by: r.by, emoji: r.emoji,
     spice: r.spice, tags: r.tags, count: r.items.length, badge: r.kind === 'official' ? '대표' : undefined,
-    summary: DETAILS[r.id]?.summary,
+    summary: DETAILS[r.id]?.summary, favId: r.id,
   }
 }
 
@@ -36,7 +37,7 @@ export function groupCard(g: SauceGroup): CardModel {
   return {
     key: `group-${g.id}`, to: `/sauce/${g.id}`, brand: g.brand, name: g.name, by: g.by, emoji: g.emoji,
     spice: Math.max(0, ...members.map((r) => r.spice)), tags: g.tags, count: members.length,
-    countLabel: `소스 ${members.length}종`, badge: '모아보기', summary: g.summary,
+    countLabel: `소스 ${members.length}종`, badge: '모아보기', summary: g.summary, favId: g.id,
   }
 }
 
@@ -53,4 +54,14 @@ export function matches(q: string, name: string, by: string, tags: string[], ite
   if (!n) return true
   const hay = [name, by, ...tags, ...items.map((i) => INGREDIENT_MAP.get(i.id)?.name ?? '')].join(' ').toLowerCase()
   return hay.includes(n)
+}
+
+/** 즐겨찾기 id 목록 → 카드 (레시피·묶음, 추가한 순서 그대로) */
+export function favoriteCards(ids: string[]): CardModel[] {
+  return ids.flatMap((id) => {
+    const r = RECIPE_MAP.get(id)
+    if (r) return [recipeCard(r)]
+    const g = GROUP_MAP.get(id)
+    return g ? [groupCard(g)] : []
+  })
 }

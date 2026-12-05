@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BrandBadge, SpiceBadge, Thumb } from '../components/Bits'
+import FavButton from '../components/FavButton'
 import { useToast } from '../components/Toast'
 import { DETAILS } from '../data/details'
 import { INGREDIENT_MAP } from '../data/ingredients'
@@ -37,9 +38,12 @@ export default function GroupDetail({ g }: { g: SauceGroup }) {
             <h1 className="mt-2 text-2xl font-extrabold">{g.name}</h1>
             <p className="text-sm text-muted">{g.by}</p>
           </div>
-          <button type="button" onClick={onShare} className="shrink-0 rounded-2xl border border-line px-4 py-2 text-sm font-bold">
-            공유
-          </button>
+          <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
+            <FavButton id={g.id} name={g.name} variant="full" />
+            <button type="button" onClick={onShare} className="rounded-2xl border border-line px-4 py-3 text-sm font-bold">
+              공유
+            </button>
+          </div>
         </div>
         <div className="mt-4 space-y-2 text-sm leading-relaxed">
           {g.intro.map((p, i) => (

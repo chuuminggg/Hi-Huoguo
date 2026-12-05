@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import BranchGuide from '../components/BranchGuide'
 import Checklist from '../components/Checklist'
+import FavButton from '../components/FavButton'
 import { BrandBadge, SpiceBadge, Tag, Thumb } from '../components/Bits'
 import Reviews from '../components/Reviews'
 import { useToast } from '../components/Toast'
@@ -131,7 +132,7 @@ function RecipePage({ r }: { r: Recipe }) {
 
           {r.tip && <p className="mt-4 rounded-2xl bg-broth-soft px-4 py-3 text-sm leading-relaxed">💡 {r.tip}</p>}
 
-          <div className="mt-5 grid grid-cols-[1fr_auto] gap-2">
+          <div className="mt-5 grid grid-cols-[1fr_auto_auto] gap-2">
             <button
               type="button"
               onClick={() => nav(`/my/new?from=${r.id}`)}
@@ -139,6 +140,7 @@ function RecipePage({ r }: { r: Recipe }) {
             >
               이 소스로 내 소스 만들기
             </button>
+            <FavButton id={r.id} name={r.name} variant="full" />
             <button type="button" onClick={onShare} className="rounded-2xl border border-line px-4 py-3 text-sm font-bold">
               공유
             </button>

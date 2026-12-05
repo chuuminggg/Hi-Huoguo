@@ -4,9 +4,10 @@ import SearchInput from '../components/SearchInput'
 import SauceCard from '../components/SauceCard'
 import { Tag } from '../components/Bits'
 import { PRESET_TAGS } from '../data/ingredients'
-import { GROUPS } from '../data/groups'
-import { RECIPES } from '../data/recipes'
-import { groupCard, groupMembers, matches, myCard, recipeCard } from '../lib/cards'
+import { GROUP_MAP, GROUPS } from '../data/groups'
+import { RECIPE_MAP, RECIPES } from '../data/recipes'
+import { favoriteCards, groupCard, groupMembers, matches, myCard, recipeCard } from '../lib/cards'
+import { useFavorites } from '../lib/favorites'
 import { useMySauces } from '../lib/storage'
 import { SOUPS_BY_BRAND, type Brand, type MySauce, type Soup } from '../types'
 
@@ -41,6 +42,7 @@ export default function Home() {
   const q = params.get('q') ?? ''
   const tag = params.get('tag') ?? ''
   const mine = useMySauces()
+  const favIds = useFavorites()
   const soupBrand: Brand | null = cat === 'haidilao' || cat === 'yongga' ? cat : null
   const soupChips = useMemo(() => (soupBrand ? soupFilters(soupBrand, mine) : []), [soupBrand, mine])
   const rawSoup = (params.get('soup') ?? '') as Soup | ''
@@ -64,9 +66,9 @@ export default function Home() {
       all: RECIPES.length + mine.length,
       haidilao: RECIPES.filter((r) => r.brand === 'haidilao').length + mine.filter((s) => s.brand === 'haidilao').length,
       yongga: RECIPES.filter((r) => r.brand === 'yongga').length + mine.filter((s) => s.brand === 'yongga').length,
-      my: mine.length,
+      my: mine.length + favIds.length,
     }),
-    [mine],
+    [mine, favIds],
   )
 
   const cards = useMemo(() => {
@@ -76,7 +78,15 @@ export default function Home() {
       .filter((s) => !tag || s.tags.includes(tag))
       .filter((s) => matches(term, s.name, '', s.tags, s.items))
       .map(myCard)
-    if (cat === 'my') return my
+    if (cat === 'my') {
+      const favs = favoriteCards(favIds).filter((c) => {
+        const r = RECIPE_MAP.get(c.favId!)
+        const g = GROUP_MAP.get(c.favId!)
+        const ms = r ? [r] : g ? groupMembers(g) : []
+        return (!tag || c.tags.includes(tag) || ms.some((x) => x.tags.includes(tag))) && (matches(term, c.name, c.by, c.tags, []) || ms.some((x) => matches(term, x.name, x.by, x.tags, x.items)))
+      })
+      return [...my, ...favs]
+    }
     const famous = RECIPES.filter((r) => cat === 'all' || r.brand === cat)
       .filter((r) => !kind || r.kind === kind)
       .filter((r) => !tag || r.tags.includes(tag))
@@ -97,7 +107,7 @@ export default function Home() {
             })
             .map(groupCard)
     return kind ? [...groups, ...famous] : [...my, ...groups, ...famous]
-  }, [mine, cat, term, tag, soup, kind])
+  }, [mine, favIds, cat, term, tag, soup, kind])
 
   return (
     <div>
@@ -118,7 +128,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="sticky top-14 z-20 -mx-4 mt-5 bg-bg/95 px-4 pt-2 pb-3 backdrop-blur">
+      <div className="sticky top-14 z-20 -mx-4 mt-5 bg-bg/95 px-4 pt-2 pb-3 backdrop-blur [@media(max-height:500px)]:static">
         <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-surface-2 p-1" role="tablist">
           {CATS.map((c) => (
             <button
@@ -217,7 +227,7 @@ export default function Home() {
           </p>
           <p className="mt-1 text-sm text-muted">
             {cat === 'my' && !term && !tag
-              ? '소스바 재료를 체크해서 나만의 소스를 만들어보세요.'
+              ? '소스 카드의 ☆를 눌러 즐겨찾기하거나, 소스바 재료를 체크해 나만의 소스를 만들어보세요.'
               : soup && !term && !tag
                 ? '나만의 소스 만들기에서 탕을 골라 직접 레시피를 저장해보세요.'
                 : '검색어나 해시태그를 바꿔보세요.'}
