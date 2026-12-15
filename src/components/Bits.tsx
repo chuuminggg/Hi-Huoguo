@@ -3,9 +3,11 @@ import { BRANDS } from '../data/ingredients'
 import { spiceLabel } from '../lib/format'
 
 export function BrandBadge({ brand, small }: { brand: Brand; small?: boolean }) {
-  const cls = brand === 'haidilao' ? 'bg-chili-soft text-chili' : 'bg-broth-soft text-broth'
+  // 알약 배지 대신 브랜드 색 점 + 글자
+  const dot = brand === 'haidilao' ? 'bg-chili' : 'bg-broth'
   return (
-    <span className={`inline-flex items-center rounded-full font-bold ${cls} ${small ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>
+    <span className={`inline-flex items-center gap-1.5 font-bold text-ink/80 ${small ? 'text-[11px]' : 'text-xs'}`}>
+      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${dot}`} />
       {BRANDS[brand].name}
     </span>
   )
@@ -20,14 +22,14 @@ export function SpiceBadge({ level }: { level: number }) {
 }
 
 export function Tag({ children, active, onClick }: { children: string; active?: boolean; onClick?: () => void }) {
-  if (!onClick) return <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">#{children}</span>
-  const cls = active ? 'border-chili bg-chili text-white' : 'border-line bg-surface text-ink hover:border-chili/50'
+  if (!onClick) return <span className="text-xs font-medium text-muted">#{children}</span>
+  const cls = active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink hover:border-ink/40'
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${cls}`}
+      className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors active:scale-[0.97] ${cls}`}
     >
       #{children}
     </button>
@@ -35,10 +37,8 @@ export function Tag({ children, active, onClick }: { children: string; active?: 
 }
 
 export function Thumb({ brand, emoji, size = 'md' }: { brand: Brand; emoji: string; size?: 'md' | 'lg' }) {
-  const bg =
-    brand === 'haidilao'
-      ? 'bg-[radial-gradient(circle_at_30%_25%,#ff8a5c,#c8211b_70%)]'
-      : 'bg-[radial-gradient(circle_at_30%_25%,#ffd27a,#c56a00_70%)]'
-  const dim = size === 'lg' ? 'h-20 w-20 text-4xl rounded-3xl' : 'h-14 w-14 text-2xl rounded-2xl'
-  return <div className={`grid shrink-0 place-items-center shadow-inner ${bg} ${dim}`}>{emoji}</div>
+  // 광택 그라데이션 대신 브랜드 톤의 평평한 칸
+  const bg = brand === 'haidilao' ? 'bg-chili-soft' : 'bg-broth-soft'
+  const dim = size === 'lg' ? 'h-20 w-20 text-4xl rounded-2xl' : 'h-14 w-14 text-2xl rounded-xl'
+  return <div className={`grid shrink-0 place-items-center ${bg} ${dim}`}>{emoji}</div>
 }

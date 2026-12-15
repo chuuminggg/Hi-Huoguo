@@ -19,7 +19,7 @@ export default function Reviews({ sauceId, review, state, onChange }: Props) {
     <div className="grid gap-4">
       {review && <PinnedReview review={review} />}
 
-      <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+      <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <h2 className="text-lg font-bold">
           익명 리뷰 {state.status === 'ready' && <span className="text-muted">{comments.length}</span>}
         </h2>
@@ -27,7 +27,7 @@ export default function Reviews({ sauceId, review, state, onChange }: Props) {
 
         {state.status === 'loading' && <p className="mt-6 text-center text-sm text-muted">불러오는 중…</p>}
         {state.status === 'unavailable' && (
-          <p className="mt-4 rounded-2xl bg-surface-2 px-4 py-6 text-center text-sm text-muted">💬 댓글 기능을 준비 중이에요. 곧 열릴 예정이에요!</p>
+          <p className="mt-4 rounded-2xl bg-surface-2 px-4 py-6 text-center text-sm text-muted">댓글 기능을 준비 중이에요. 곧 열릴 예정이에요!</p>
         )}
         {state.status === 'ready' && (
           <>
@@ -50,10 +50,10 @@ export default function Reviews({ sauceId, review, state, onChange }: Props) {
 
 function PinnedReview({ review }: { review: NonNullable<RecipeDetail['review']> }) {
   return (
-    <section className="rounded-3xl border-2 border-chili/30 bg-chili-soft/40 p-4 sm:p-5">
+    <section className="rounded-2xl border-2 border-chili/30 bg-chili-soft/40 p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full bg-chili px-2.5 py-1 text-xs font-bold text-white">📌 운영자 후기</span>
-        <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-bold text-chili">❤️ 주인장 최애소스</span>
+        <span className="rounded-xl bg-chili px-2.5 py-1 text-xs font-bold text-white">운영자 후기</span>
+        <span className="rounded-md bg-surface px-2.5 py-1 text-xs font-bold text-chili">주인장 최애소스</span>
       </div>
       <h2 className="mt-2 text-lg font-bold">{review.title}</h2>
       <Collapsible className="mt-2">

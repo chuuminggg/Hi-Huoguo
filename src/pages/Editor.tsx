@@ -166,7 +166,7 @@ export default function Editor() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
         {/* 왼쪽: 브랜드 + 재료 체크리스트 */}
         <div className="space-y-4">
-          <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="font-bold">1. 어느 매장 소스바인가요?</h2>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {(Object.keys(BRANDS) as Brand[]).map((b) => {
@@ -197,11 +197,11 @@ export default function Editor() {
                       patch({ ...brandPatch(pendingBrand), items: [] })
                       setPendingBrand(null)
                     }}
-                    className="rounded-full bg-chili px-4 py-1.5 font-bold text-white"
+                    className="rounded-xl bg-chili px-4 py-1.5 font-bold text-white"
                   >
                     바꾸기
                   </button>
-                  <button type="button" onClick={() => setPendingBrand(null)} className="rounded-full border border-line px-4 py-1.5 font-bold">
+                  <button type="button" onClick={() => setPendingBrand(null)} className="rounded-xl border border-line px-4 py-1.5 font-bold">
                     취소
                   </button>
                 </div>
@@ -209,7 +209,7 @@ export default function Editor() {
             )}
           </section>
 
-          <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="font-bold">
               탕 선택 <span className="text-sm font-normal text-muted">(소스가 아닌 경우 선택)</span>
             </h2>
@@ -223,16 +223,16 @@ export default function Editor() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => patch({ soup: on ? undefined : s })}
-                    className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-broth bg-broth text-white' : 'border-line bg-surface text-ink hover:border-broth/60'}`}
+                    className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors active:scale-[0.97] ${on ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink hover:border-ink/40'}`}
                   >
-                    🍲 {s}
+                    {s}
                   </button>
                 )
               })}
             </div>
           </section>
 
-          <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-baseline justify-between">
               <h2 className="font-bold">2. 소스바 재료 담기</h2>
               <span className="text-sm font-bold text-chili">{d.items.length}가지 담음</span>
@@ -294,7 +294,7 @@ export default function Editor() {
 
         {/* 오른쪽: 내 소스 그릇 + 이름·해시태그 */}
         <div className="space-y-4 lg:sticky lg:top-20">
-          <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <Thumb brand={d.brand} emoji={mySauceEmoji(d.items)} />
               <div className="min-w-0">
@@ -303,7 +303,7 @@ export default function Editor() {
                 <SpiceBadge level={spice} />
               </div>
             </div>
-            {d.soup && <p className="mt-3 text-sm font-semibold text-broth">🍲 {d.soup}용 레시피</p>}
+            {d.soup && <p className="mt-3 text-sm font-semibold text-broth">{d.soup}용 레시피</p>}
             <h2 className="mt-4 text-xs font-bold text-muted">내 소스 그릇</h2>
             {d.items.length ? (
               <ul className="mt-1 space-y-1 text-sm">
@@ -319,7 +319,7 @@ export default function Editor() {
             )}
           </section>
 
-          <section className="space-y-5 rounded-3xl border border-line bg-surface p-4 sm:p-5">
+          <section className="space-y-5 rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="font-bold">3. 이름과 해시태그</h2>
             <div>
               <label htmlFor="name" className="text-sm font-semibold">
@@ -359,7 +359,7 @@ export default function Editor() {
                     key={t}
                     type="button"
                     onClick={() => toggleTag(t)}
-                    className="rounded-full border border-chili bg-chili px-3 py-1.5 text-sm font-medium text-white"
+                    className="rounded-lg border border-ink bg-ink px-3 py-1.5 text-sm font-medium text-bg"
                     aria-label={`${t} 해시태그 지우기`}
                   >
                     #{t} ✕

@@ -29,7 +29,7 @@ export default function TipDetail() {
   return (
     <div className="mx-auto max-w-2xl">
       <BackLink />
-      <article className="mt-3 rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <article className="mt-3 rounded-2xl border border-line bg-surface p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className={`rounded-full px-2.5 py-1 font-bold ${t.pinned ? 'bg-chili-soft text-chili' : 'bg-broth-soft text-broth'}`}>
             {c.emoji} {c.label}
@@ -46,7 +46,7 @@ export default function TipDetail() {
 
         {t.category === 'notice' && t.brand && (
           <div className="mt-6 rounded-2xl bg-surface-2 p-4">
-            <p className="text-sm font-bold">🍲 {BRANDS[t.brand].name} 탕별 추천 소스 보기</p>
+            <p className="text-sm font-bold">{BRANDS[t.brand].name} 탕별 추천 소스 보기</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {SOUPS_BY_BRAND[t.brand].map((s) => (
                 <Link
@@ -85,7 +85,7 @@ export default function TipDetail() {
                   toast('삭제했어요')
                   nav('/tips', { replace: true })
                 }}
-                className="rounded-full bg-chili px-4 py-1.5 font-bold text-white"
+                className="rounded-xl bg-chili px-4 py-1.5 font-bold text-white"
               >
                 삭제
               </button>

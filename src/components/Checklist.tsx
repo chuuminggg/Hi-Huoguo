@@ -19,7 +19,7 @@ export default function Checklist({ items }: { items: RecipeItem[] }) {
     })
 
   return (
-    <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+    <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold">담으면서 체크하기</h2>
@@ -67,7 +67,7 @@ export default function Checklist({ items }: { items: RecipeItem[] }) {
       </ul>
 
       {complete && (
-        <p className="mt-2 rounded-2xl bg-ok/10 px-4 py-3 text-center text-sm font-bold text-ok">완성! 30초 이상 잘 섞어서 맛있게 드세요 🍲</p>
+        <p className="mt-2 rounded-2xl bg-ok/10 px-4 py-3 text-center text-sm font-bold text-ok">완성! 30초 이상 잘 섞어서 맛있게 드세요</p>
       )}
     </section>
   )

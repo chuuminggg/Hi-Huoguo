@@ -27,13 +27,13 @@ export default function GroupDetail({ g }: { g: SauceGroup }) {
   return (
     <div>
       <BackLink />
-      <section className="mt-3 rounded-3xl border border-line bg-surface p-5">
+      <section className="mt-3 rounded-2xl border border-line bg-surface p-5">
         <div className="flex items-start gap-4">
           <Thumb brand={g.brand} emoji={g.emoji} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap gap-1.5">
               <BrandBadge brand={g.brand} />
-              <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">셀럽 레시피 모음</span>
+              <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">셀럽 레시피 모음</span>
             </div>
             <h1 className="mt-2 text-2xl font-extrabold">{g.name}</h1>
             <p className="text-sm text-muted">{g.by}</p>
@@ -60,7 +60,7 @@ export default function GroupDetail({ g }: { g: SauceGroup }) {
       </div>
 
       {g.compare && (
-        <section className="mt-6 rounded-3xl border border-line bg-surface p-4 sm:p-5">
+        <section className="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <h2 className="text-lg font-bold">한눈에 비교</h2>
           <div className="-mx-4 mt-3 overflow-x-auto px-4 sm:mx-0 sm:px-0">
             <table className="w-full min-w-[520px] text-left text-sm">
@@ -96,7 +96,7 @@ export default function GroupDetail({ g }: { g: SauceGroup }) {
       )}
 
       {g.points && (
-        <section className="mt-4 rounded-3xl border border-line bg-surface p-4 sm:p-5">
+        <section className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <h2 className="text-lg font-bold">{g.pointsTitle}</h2>
           <ul className="mt-3 grid gap-2">
             {g.points.map((p) => (
@@ -106,7 +106,7 @@ export default function GroupDetail({ g }: { g: SauceGroup }) {
               </li>
             ))}
           </ul>
-          {g.outro && <p className="mt-3 rounded-2xl bg-broth-soft px-4 py-3 text-sm leading-relaxed">💡 {g.outro}</p>}
+          {g.outro && <p className="mt-3 border-l-2 border-broth pl-3 text-sm leading-relaxed text-ink/85">{g.outro}</p>}
         </section>
       )}
     </div>
@@ -118,7 +118,7 @@ function MemberCard({ r, feature }: { r: Recipe; feature?: string }) {
   return (
     <Link
       to={`/sauce/${r.id}`}
-      className="group flex flex-col rounded-3xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-chili/40 hover:shadow-lg hover:shadow-chili/5"
+      className="group flex flex-col rounded-2xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-chili/40 hover:shadow-lg hover:shadow-chili/5"
     >
       <div className="flex items-center gap-3">
         <Thumb brand={r.brand} emoji={r.emoji} />

@@ -120,9 +120,9 @@ function Guide({ recipeId }: { recipeId: string }) {
           {state.status === 'loading' ? (
             <div className="h-24 w-full max-w-xl animate-pulse rounded-2xl bg-surface-2" />
           ) : state.status === 'error' ? (
-            '⚠️ 소스바 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'
+            '소스바 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'
           ) : (
-            '🛠️ 아직 등록되지 않은 지점이에요. 레시피 페이지의 체크리스트로 담아 주세요.'
+            '아직 등록되지 않은 지점이에요. 레시피 페이지의 체크리스트로 담아 주세요.'
           )}
         </main>
       ) : (
@@ -167,7 +167,7 @@ function Guide({ recipeId }: { recipeId: string }) {
                 <>
                   {missing.length > 0 && (
                     <p className="mb-1 text-[11px] leading-snug font-bold text-chili">
-                      ⚠️ 이 위치 소스바에 없는 소스: {missing.map(stepName).join(', ')}
+                      이 위치 소스바에 없는 소스: {missing.map(stepName).join(', ')}
                       <span className="font-medium text-muted"> · {layouts.length > 1 ? '다른 위치를 선택해보시거나, 직원에게 문의해주세요' : '직원에게 문의해주세요'}</span>
                     </p>
                   )}
@@ -184,14 +184,14 @@ function Guide({ recipeId }: { recipeId: string }) {
                   <>
                     <div className="flex shrink-0 gap-2">
                       {i > 0 && (
-                        <button type="button" onClick={() => setI(i - 1)} className="rounded-full border border-line px-4 py-2 text-sm font-bold">
+                        <button type="button" onClick={() => setI(i - 1)} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">
                           이전
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setI(i + 1)}
-                        className="rounded-full bg-chili px-6 py-2 text-sm font-extrabold text-white shadow-lg active:scale-[0.98]"
+                        className="rounded-xl bg-chili px-6 py-2 text-sm font-extrabold text-white shadow-lg active:scale-[0.98]"
                       >
                         {i === ordered.length - 1 ? '완료' : '다음'}
                       </button>

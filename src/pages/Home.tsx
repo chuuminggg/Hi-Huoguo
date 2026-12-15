@@ -20,7 +20,7 @@ const CATS = [
 
 /** 매장 탭 안에서 고르는 소스 구분 */
 const KINDS = [
-  { id: 'official', label: '⭐ 대표소스' },
+  { id: 'official', label: '대표 소스' },
   { id: 'celeb', label: '셀럽 소스' },
 ] as const
 type KindId = (typeof KINDS)[number]['id']
@@ -111,44 +111,49 @@ export default function Home() {
 
   return (
     <div>
-      <section className="relative overflow-hidden rounded-[2rem] bg-chili px-5 py-7 text-white sm:px-8 sm:py-10">
-        <div aria-hidden className="absolute -right-10 -bottom-16 h-56 w-56 rounded-full bg-white/10 sm:h-72 sm:w-72" />
-        <div aria-hidden className="absolute right-16 -top-10 h-24 w-24 rounded-full bg-white/10" />
-        <p className="text-sm font-semibold text-white/80">하이디라오 · 용가훠궈 소스바 완전정복</p>
-        <h1 className="mt-1 text-2xl leading-tight font-extrabold sm:text-4xl">
+      <section className="border-b border-line pt-6 pb-7 sm:pt-10 sm:pb-9">
+        <p className="text-sm font-semibold text-muted">
+          하이디라오 {RECIPES.filter((r) => r.brand === 'haidilao').length}종 · 용가훠궈 {RECIPES.filter((r) => r.brand === 'yongga').length}종 소스 레시피
+        </p>
+        <h1 className="mt-2 text-[28px] leading-[1.2] font-extrabold tracking-tight sm:text-5xl sm:leading-[1.15]">
           오늘 찍어 먹을 소스,
           <br />
-          체크하면서 만들어요
+          <span className="text-chili">체크하면서</span> 만들어요
         </h1>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link to="/my/new" className="rounded-full bg-white px-4 py-2.5 text-sm font-bold text-chili shadow-sm">
-            🥣 나만의 소스 만들기
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+          소스바 앞에서 레시피를 열고, 담은 재료를 하나씩 눌러 지워 가면 돼요. 마음에 든 조합은 내 소스로 저장해 두세요.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Link to="/my/new" className="rounded-xl bg-chili px-5 py-3 text-sm font-bold text-white transition hover:bg-chili/90 active:scale-[0.98]">
+            나만의 소스 만들기
           </Link>
-          <span className="rounded-full bg-white/15 px-4 py-2.5 text-sm font-semibold">유명 소스 {RECIPES.length}종</span>
+          <Link to="/tips" className="text-sm font-bold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-chili">
+            소스바 꿀팁 보기
+          </Link>
         </div>
       </section>
 
-      <div className="sticky top-14 z-20 -mx-4 mt-5 bg-bg/95 px-4 pt-2 pb-3 backdrop-blur [@media(max-height:500px)]:static">
-        <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-surface-2 p-1" role="tablist">
+      <div className="sticky top-14 z-20 -mx-4 bg-bg px-4 pt-1 pb-3 [@media(max-height:500px)]:static">
+        <div className="no-scrollbar flex gap-5 overflow-x-auto border-b border-line sm:gap-7" role="tablist">
           {CATS.map((c) => (
             <button
               key={c.id}
               role="tab"
               aria-selected={cat === c.id}
               onClick={() => set('cat', c.id === 'all' ? '' : c.id)}
-              className={`flex-1 shrink-0 rounded-xl px-3 py-2 text-sm font-bold whitespace-nowrap transition ${cat === c.id ? 'bg-surface text-chili shadow-sm' : 'text-muted'}`}
+              className={`-mb-px shrink-0 border-b-2 py-3 text-[15px] font-bold whitespace-nowrap transition-colors ${cat === c.id ? 'border-chili text-ink' : 'border-transparent text-muted hover:text-ink'}`}
             >
-              {c.label} <span className="font-medium opacity-60">{counts[c.id]}</span>
+              {c.label} <span className="font-medium tabular-nums opacity-50">{counts[c.id]}</span>
             </button>
           ))}
         </div>
-        <div className="mt-2 flex flex-col gap-2 md:flex-row md:items-center">
+        <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-center">
           <SearchInput
             value={q}
             onLive={setLive}
             onCommit={(v) => set('q', v)}
             placeholder="소스 이름, 재료, 해시태그 검색"
-            className="w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-chili md:w-72"
+            className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-[15px] outline-none placeholder:text-muted focus:border-ink/50 md:w-72"
           />
           <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0">
             {PRESET_TAGS.map((t) => (
@@ -160,7 +165,7 @@ export default function Home() {
         </div>
         {cat !== 'my' && (
           <div className="mt-2 flex items-center gap-2">
-            <span className="shrink-0 text-xs font-bold text-muted">🏷 구분</span>
+            <span className="w-8 shrink-0 text-xs font-bold text-muted">구분</span>
             <div className="no-scrollbar -mr-4 flex gap-1.5 overflow-x-auto pr-4 md:mr-0 md:pr-0">
               {KINDS.map((k) => {
                 const on = kind === k.id
@@ -170,7 +175,7 @@ export default function Home() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => set('kind', on ? '' : k.id)}
-                    className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-chili bg-chili text-white' : 'border-line bg-surface text-ink hover:border-chili/60'}`}
+                    className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors active:scale-[0.97] ${on ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink hover:border-ink/40'}`}
                   >
                     {k.label} <span className="font-medium opacity-60">{kindCount(k.id)}</span>
                   </button>
@@ -181,7 +186,7 @@ export default function Home() {
         )}
         {soupChips.length > 0 && (
           <div className="mt-2 flex items-center gap-2">
-            <span className="shrink-0 text-xs font-bold text-muted">🍲 탕별</span>
+            <span className="w-8 shrink-0 text-xs font-bold text-muted">탕별</span>
             <div className="no-scrollbar -mr-4 flex gap-1.5 overflow-x-auto pr-4 md:mr-0 md:pr-0">
               {soupChips.map((s) => {
                 const on = soup === s.id
@@ -191,7 +196,7 @@ export default function Home() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => set('soup', on ? '' : s.id)}
-                    className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${on ? 'border-broth bg-broth text-white' : 'border-line bg-surface text-ink hover:border-broth/60'}`}
+                    className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors active:scale-[0.97] ${on ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink hover:border-ink/40'}`}
                   >
                     {s.label} <span className="font-medium opacity-60">{s.count}</span>
                   </button>
@@ -220,9 +225,8 @@ export default function Home() {
           ))}
         </div>
       ) : (
-        <div className="rounded-3xl border border-dashed border-line px-6 py-14 text-center">
-          <p className="text-4xl">🥢</p>
-          <p className="mt-3 font-bold">
+        <div className="rounded-2xl border border-line px-6 py-14 text-center">
+          <p className="font-bold">
             {cat === 'my' && !term && !tag ? '아직 저장한 소스가 없어요' : soup && !term && !tag ? `${soup} 추천 레시피는 준비 중이에요` : '조건에 맞는 소스가 없어요'}
           </p>
           <p className="mt-1 text-sm text-muted">
@@ -232,7 +236,7 @@ export default function Home() {
                 ? '나만의 소스 만들기에서 탕을 골라 직접 레시피를 저장해보세요.'
                 : '검색어나 해시태그를 바꿔보세요.'}
           </p>
-          <Link to="/my/new" className="mt-5 inline-block rounded-full bg-chili px-5 py-2.5 text-sm font-bold text-white">
+          <Link to="/my/new" className="mt-5 inline-block rounded-xl bg-chili px-5 py-3 text-sm font-bold text-white transition hover:bg-chili/90 active:scale-[0.98]">
             나만의 소스 만들기
           </Link>
         </div>

@@ -74,13 +74,13 @@ function RecipePage({ r }: { r: Recipe }) {
         )}
       </div>
       <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <section className="rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
+        <section className="rounded-2xl border border-line bg-surface p-5 lg:sticky lg:top-20">
           <div className="flex items-start gap-4">
             <Thumb brand={r.brand} emoji={r.emoji} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap gap-1.5">
                 <BrandBadge brand={r.brand} />
-                <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">{r.kind === 'official' ? '대표 소스' : '셀럽 레시피'}</span>
+                <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-bold text-muted">{r.kind === 'official' ? '대표 소스' : '셀럽 레시피'}</span>
               </div>
               <h1 className="mt-2 text-2xl font-extrabold">{r.name}</h1>
               <p className="text-sm text-muted">
@@ -90,13 +90,13 @@ function RecipePage({ r }: { r: Recipe }) {
           </div>
 
           <dl className="mt-5 grid grid-cols-2 gap-2 text-sm">
-            <div className="rounded-2xl bg-surface-2 p-3">
+            <div className="rounded-xl bg-surface-2 p-3">
               <dt className="text-xs text-muted">맵기</dt>
               <dd className="mt-0.5 text-base">
                 <SpiceBadge level={r.spice} />
               </dd>
             </div>
-            <div className="rounded-2xl bg-surface-2 p-3">
+            <div className="rounded-xl bg-surface-2 p-3">
               <dt className="text-xs text-muted">재료</dt>
               <dd className="mt-0.5 font-bold">{r.items.length}가지</dd>
             </div>
@@ -118,9 +118,9 @@ function RecipePage({ r }: { r: Recipe }) {
                   <Link
                     key={s}
                     to={`/?cat=${r.brand}&soup=${encodeURIComponent(s)}`}
-                    className="rounded-full border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
+                    className="rounded-lg border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
                   >
-                    🍲 {s}
+                    {s}
                   </Link>
                 ))}
               </div>
@@ -130,18 +130,18 @@ function RecipePage({ r }: { r: Recipe }) {
 
           {r.taste && <TasteInfo t={r.taste} />}
 
-          {r.tip && <p className="mt-4 rounded-2xl bg-broth-soft px-4 py-3 text-sm leading-relaxed">💡 {r.tip}</p>}
+          {r.tip && <p className="mt-4 border-l-2 border-broth pl-3 text-sm leading-relaxed text-ink/85">{r.tip}</p>}
 
           <div className="mt-5 grid grid-cols-[1fr_auto_auto] gap-2">
             <button
               type="button"
               onClick={() => nav(`/my/new?from=${r.id}`)}
-              className="rounded-2xl bg-chili px-4 py-3 text-sm font-bold text-white transition active:scale-[0.98]"
+              className="rounded-xl bg-chili px-4 py-3 text-sm font-bold text-white transition hover:bg-chili/90 active:scale-[0.98]"
             >
               이 소스로 내 소스 만들기
             </button>
             <FavButton id={r.id} name={r.name} variant="full" />
-            <button type="button" onClick={onShare} className="rounded-2xl border border-line px-4 py-3 text-sm font-bold">
+            <button type="button" onClick={onShare} className="rounded-xl border border-line px-4 py-3 text-sm font-bold transition-colors hover:border-ink/40 active:scale-[0.98]">
               공유
             </button>
           </div>
@@ -165,7 +165,7 @@ function RecipePage({ r }: { r: Recipe }) {
         </section>
 
         <div className="grid gap-4">
-          <div className="flex gap-1 rounded-2xl bg-surface-2 p-1" role="tablist">
+          <div className="flex gap-6 border-b border-line" role="tablist">
             {tabs.map(([k, label]) => (
               <button
                 key={k}
@@ -173,7 +173,7 @@ function RecipePage({ r }: { r: Recipe }) {
                 role="tab"
                 aria-selected={tab === k}
                 onClick={() => setTab(k)}
-                className={`flex-1 rounded-xl px-3 py-2 text-sm font-bold transition ${tab === k ? 'bg-surface text-chili shadow-sm' : 'text-muted'}`}
+                className={`-mb-px border-b-2 py-3 text-[15px] font-bold transition-colors ${tab === k ? 'border-chili text-ink' : 'border-transparent text-muted hover:text-ink'}`}
               >
                 {label}
               </button>
@@ -202,7 +202,7 @@ function RecipePage({ r }: { r: Recipe }) {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
+    <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <h2 className="text-lg font-bold">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
@@ -213,7 +213,7 @@ function DetailSections({ d }: { d: Detail }) {
   return (
     <>
       {d.intro && (
-        <section className="space-y-2 rounded-3xl bg-surface-2 p-4 text-sm leading-relaxed sm:p-5">
+        <section className="space-y-2 rounded-2xl bg-surface-2 p-4 text-sm leading-relaxed sm:p-5">
           {d.intro.map((p, i) => (
             <p key={i}>{p}</p>
           ))}

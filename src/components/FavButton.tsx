@@ -9,7 +9,7 @@ export default function FavButton({ id, name, variant = 'card' }: { id: string; 
   const toast = useToast()
   const onClick = () => {
     const added = toggleFavorite(id)
-    toast(added ? '⭐ 내 소스에 담았어요' : '즐겨찾기에서 뺐어요')
+    toast(added ? '내 소스에 담았어요' : '즐겨찾기에서 뺐어요')
   }
   const label = on ? `${name} 즐겨찾기 해제` : `${name} 즐겨찾기`
 
@@ -20,7 +20,7 @@ export default function FavButton({ id, name, variant = 'card' }: { id: string; 
         onClick={onClick}
         aria-pressed={on}
         aria-label={label}
-        className={`rounded-2xl border px-4 py-3 text-sm font-bold transition ${on ? 'border-broth bg-broth-soft text-broth' : 'border-line'}`}
+        className={`rounded-xl border px-4 py-3 text-sm font-bold transition active:scale-[0.98] ${on ? 'border-broth bg-broth-soft text-broth' : 'border-line'}`}
       >
         {on ? '★ 즐겨찾기' : '☆ 즐겨찾기'}
       </button>

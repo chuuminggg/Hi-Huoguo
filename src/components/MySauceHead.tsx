@@ -24,13 +24,13 @@ export default function MySauceHead(s: Props) {
   const based = s.basedOn ? RECIPE_MAP.get(s.basedOn) : undefined
   const spice = s.spiceAuto ? autoSpice(s.items) : s.spice
   return (
-    <section className="rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-20">
+    <section className="rounded-2xl border border-line bg-surface p-5 lg:sticky lg:top-20">
       <div className="flex items-start gap-4">
         <Thumb brand={s.brand} emoji={mySauceEmoji(s.items)} size="lg" />
         <div className="min-w-0">
           <div className="flex flex-wrap gap-1.5">
             <BrandBadge brand={s.brand} />
-            <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-bold text-bg">{s.label}</span>
+            <span className="rounded-md bg-ink px-2.5 py-1 text-xs font-bold text-bg">{s.label}</span>
           </div>
           <h1 className="mt-2 text-2xl font-extrabold break-all">{s.name}</h1>
           {based && (
@@ -60,9 +60,9 @@ export default function MySauceHead(s: Props) {
       {s.soup && (
         <Link
           to={`/?cat=${s.brand}&soup=${encodeURIComponent(s.soup)}`}
-          className="mt-4 inline-block rounded-full border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
+          className="mt-4 inline-block rounded-lg border border-broth/40 bg-broth-soft px-3 py-1 text-sm font-semibold text-broth hover:border-broth"
         >
-          🍲 {s.soup}용 레시피
+          {s.soup}용 레시피
         </Link>
       )}
 
@@ -74,7 +74,7 @@ export default function MySauceHead(s: Props) {
         </div>
       )}
 
-      {s.memo && <p className="mt-4 rounded-2xl bg-broth-soft px-4 py-3 text-sm leading-relaxed">💡 {s.memo}</p>}
+      {s.memo && <p className="mt-4 border-l-2 border-broth pl-3 text-sm leading-relaxed text-ink/85">{s.memo}</p>}
 
       {s.children}
     </section>

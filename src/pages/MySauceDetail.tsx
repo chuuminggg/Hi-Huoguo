@@ -46,7 +46,7 @@ export default function MySauceDetail() {
                     toast('삭제했어요')
                     nav('/my', { replace: true })
                   }}
-                  className="rounded-full bg-chili px-4 py-1.5 font-bold text-white"
+                  className="rounded-xl bg-chili px-4 py-1.5 font-bold text-white"
                 >
                   삭제
                 </button>

@@ -69,7 +69,7 @@ export default function TipEditor() {
       <BackLink />
       <h1 className="mt-2 text-2xl font-extrabold">{d.id ? '꿀팁 수정' : '꿀팁 쓰기'}</h1>
 
-      <section className="mt-4 space-y-5 rounded-3xl border border-line bg-surface p-4 sm:p-5">
+      <section className="mt-4 space-y-5 rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <div>
           <p className="text-sm font-semibold">주제</p>
           <div className="mt-2 flex flex-wrap gap-1.5">

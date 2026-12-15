@@ -36,7 +36,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
         <p className="text-5xl">🫕</p>
         <h1 className="mt-2 text-xl font-bold">화면을 불러오다 문제가 생겼어요</h1>
         <p className="text-sm text-muted">예전 버전이 남아 있을 수 있어요. 아래 버튼을 누르면 정리하고 다시 열어요.</p>
-        <button onClick={this.recover} className="mt-4 rounded-full bg-chili px-5 py-2.5 text-sm font-bold text-white">
+        <button onClick={this.recover} className="mt-4 rounded-xl bg-chili px-5 py-2.5 text-sm font-bold text-white">
           다시 불러오기
         </button>
         <a href="/" className="mt-1 text-sm text-muted underline">

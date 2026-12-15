@@ -46,8 +46,8 @@ export default function TipBoard() {
           <h1 className="text-2xl font-extrabold">꿀팁 게시판</h1>
           <p className="text-sm text-muted">탕 조합, 응용 메뉴, 할인 정보까지 모아 봐요</p>
         </div>
-        <Link to="/tips/new" className="shrink-0 rounded-full bg-chili px-4 py-2.5 text-sm font-bold text-white shadow-sm">
-          ✏️ 글쓰기
+        <Link to="/tips/new" className="shrink-0 rounded-xl bg-chili px-4 py-2.5 text-sm font-bold text-white">
+          글쓰기
         </Link>
       </div>
 
@@ -71,14 +71,14 @@ export default function TipBoard() {
       )}
 
       <div className="sticky top-14 z-20 -mx-4 mt-4 bg-bg/95 px-4 pt-2 pb-3 backdrop-blur">
-        <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-surface-2 p-1" role="tablist">
+        <div className="no-scrollbar flex gap-5 overflow-x-auto border-b border-line sm:gap-7" role="tablist">
           {(['', ...FILTERS] as const).map((c) => (
             <button
               key={c || 'all'}
               role="tab"
               aria-selected={cat === c}
               onClick={() => set('cat', c)}
-              className={`flex-1 shrink-0 rounded-xl px-3 py-2 text-sm font-bold whitespace-nowrap transition ${cat === c ? 'bg-surface text-chili shadow-sm' : 'text-muted'}`}
+              className={`-mb-px shrink-0 border-b-2 py-3 text-[15px] font-bold whitespace-nowrap transition-colors ${cat === c ? 'border-chili text-ink' : 'border-transparent text-muted hover:text-ink'}`}
             >
               {c ? TIP_CATEGORIES[c].label : '전체'}{' '}
               <span className="font-medium opacity-60">{c ? count(c) : tips.length - pinned.length}</span>
@@ -124,7 +124,7 @@ function TipRow({ t }: { t: TipPost }) {
           {c.emoji} {c.label}
         </span>
         {t.brand && <BrandBadge brand={t.brand} small />}
-        {!t.official && <span className="rounded-full bg-surface-2 px-2 py-0.5 font-bold text-muted">내 글</span>}
+        {!t.official && <span className="rounded-md bg-surface-2 px-2 py-0.5 font-bold text-muted">내 글</span>}
       </div>
       <h2 className="mt-1.5 font-bold leading-snug">{t.title}</h2>
       <p className="mt-1 line-clamp-2 text-sm text-muted">{tipPreview(t.body)}</p>

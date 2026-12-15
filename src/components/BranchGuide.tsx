@@ -35,8 +35,8 @@ export default function BranchGuide({ recipeId, items }: { recipeId: string; ite
   }
 
   return (
-    <section className="rounded-3xl border border-line bg-surface p-4 sm:p-5">
-      <h2 className="text-lg font-bold">📍 지점별 소스바 만들기</h2>
+    <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <h2 className="text-lg font-bold">지점별 소스바 만들기</h2>
       <p className="text-sm text-muted">지점을 고르면 그 매장 소스바 배치대로 담는 순서를 알려드려요</p>
 
       <div className="relative mt-3">
@@ -62,10 +62,10 @@ export default function BranchGuide({ recipeId, items }: { recipeId: string; ite
         (!state || state.status === 'loading' ? (
           <div className="mt-3 h-12 animate-pulse rounded-2xl bg-surface-2" />
         ) : state.status === 'error' ? (
-          <p className="mt-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">⚠️ 소스바 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+          <p className="mt-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">소스바 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
         ) : layouts.length === 0 ? (
           <p className="mt-3 rounded-2xl bg-broth-soft px-4 py-3 text-sm">
-            🛠️ <b>아직 등록되지 않은 지점이에요.</b> 아래 체크리스트로 담아 주세요.
+            <b>아직 등록되지 않은 지점이에요.</b> 아래 체크리스트로 담아 주세요.
           </p>
         ) : (
           <ul className="mt-3 grid gap-1.5">
